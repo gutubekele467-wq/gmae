@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bot Manager</title>
+  <meta name="theme-color" content="#0E1C17" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sora:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- LOGIN -->
+  <div id="loginView" class="center login-view">
+    <div class="card login">
+      <svg class="mark" width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0B6E52"/><rect x="7" y="8" width="18" height="4" rx="2" fill="#E6A117"/><rect x="7" y="14" width="18" height="4" rx="2" fill="#F2F5F3"/><rect x="7" y="20" width="18" height="4" rx="2" fill="#D23A3A"/></svg>
+      <h1>Bot Manager</h1>
+      <p class="sub" style="margin-bottom:20px">Sign in to manage your bots.</p>
+      <div id="loginMsg" class="msg"></div>
+      <label for="password">Admin password</label>
+      <input type="password" id="password" placeholder="Enter your password" />
+      <button class="btn block" id="loginBtn">Sign in</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashView" class="container hidden">
+    <aside class="side">
+      <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0B6E52"/><rect x="7" y="8" width="18" height="4" rx="2" fill="#E6A117"/><rect x="7" y="14" width="18" height="4" rx="2" fill="#F2F5F3"/><rect x="7" y="20" width="18" height="4" rx="2" fill="#D23A3A"/></svg><span>Bot Manager</span></div>
+      <nav class="nav" id="nav" aria-label="Sections">
+        <a href="#bots">Bots</a>
+        <a href="#earnings">Earnings</a>
+        <a href="#payments">Payments</a>
+        <a href="#p2p">P2P</a>
+        <a href="#broadcast">Broadcast</a>
+        <a href="#channels">Channels</a>
+        <a href="#inviters">Top inviters</a>
+      </nav>
+      <button class="btn ghost small" id="logoutBtn">Log out</button>
+    </aside>
+
+    <main class="main">
+      <section class="sec" id="bots">
+        <div class="sec-head">
+          <h2 class="sec-h">Bots</h2>
+          <p class="sec-sub">Add a bot, then pause it, edit it or change its token from its card.</p>
+        </div>
+    <details class="card fold" id="addFold">
+      <summary>Add a bot</summary>
+      <div class="fold-body">
+      <div id="addMsg" class="msg"></div>
+
+      <div class="grid">
+        <div>
+          <label>Bot type</label>
+          <select id="botType">
+            <option value="bingo">Bingo</option>
+            <option value="bingoonly">Bingo only (bingo + wallet)</option>
+            <option value="invest">Niko Invest (investment platform)</option>
+            <option value="p2p">P2P platform</option>
+            <option value="store">Game store</option>
+            <option value="bonuses">Ethio Bonuses</option>
+            <option value="sales">Subscription sales bot</option>
+            <option value="toto">Toto Trade</option>
+            <option value="lobby">Game Lobby</option>
+          </select>
+        </div>
+        <div id="platformWrap" class="hidden">
+          <label>P2P platform</label>
+          <select id="p2pPlatform"></select>
+        </div>
+        <div id="storeAdminWrap" class="hidden">
+          <label id="storeAdminLabel">Store admin Telegram ID</label>
+          <input id="storeAdminId" inputmode="numeric" placeholder="e.g. 123456789" autocomplete="off" />
+        </div>
+      </div>
+      <p class="note" id="typeNote">Bingo bots run the registration bonus, wallet and bingo game.</p>
+
+      <div class="grid">
+        <div>
+          <label>Display name</label>
+          <input type="text" id="name" placeholder="Bonus Bot 2" />
+        </div>
+        <div id="bonusWrap">
+          <label>Bonus amount (birr)</label>
+          <input type="number" id="bonus" value="20" min="0" />
+        </div>
+      </div>
+
+      <label>Bot token (from BotFather)</label>
+      <input type="text" id="token" placeholder="123456789:AAxxxxxxxxxxxxxxxxxxxxxxxx" autocomplete="off" />
+
+      <div id="regFields">
+      <div class="divider"></div>
+
+      <div class="grid">
+        <div>
+          <label>Channel username (optional)</label>
+          <input type="text" id="channel" placeholder="@my_channel" />
+        </div>
+        <div>
+          <label>Group username (optional)</label>
+          <input type="text" id="group" placeholder="@my_group" />
+        </div>
+      </div>
+      <p class="note">Leave both blank to skip requiring the user to join anything. If both are set, "Require membership" below re-checks them when the user taps Continue.</p>
+      <div class="check">
+        <input type="checkbox" id="verify" checked />
+        <span>Require membership (only applies when both channel and group are set)</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <label>Buttons shown above Continue</label>
+      <p class="note">Each button has its own label and destination link — add as many as you want.</p>
+      <div id="linkRows"></div>
+      <button class="btn ghost small" id="addLinkRow" type="button">Add button</button>
+      <div class="check" style="margin-top:14px">
+        <input type="checkbox" id="requireClicks" checked />
+        <span>Users must open every button before Continue works</span>
+      </div>
+      <p class="note">Users see an "Open Tasks" button that opens these buttons inside Telegram, so the bot can tell each one was opened. If off, the buttons show directly in the chat and users can tap Continue right away.</p>
+
+      <div class="divider"></div>
+
+      <div class="grid">
+        <div>
+          <label>Continue button label</label>
+          <input type="text" id="continueText" placeholder="Continue" value="Continue" />
+        </div>
+        <div>
+          <label>Redirect after claim (optional)</label>
+          <input type="text" id="continueUrl" placeholder="https://t.me/YourApp/launch?startapp=..." />
+        </div>
+      </div>
+      <p class="note">If set, the user sees an "Open" button after claiming their bonus that leads to this link.</p>
+
+      <div class="divider"></div>
+
+      <label>Referral bonus (birr)</label>
+      <input type="number" id="referralBonus" value="10" min="0" />
+      <p class="note">Paid to a user's referrer once the referred user claims their own registration bonus. Set to 0 to disable the referral program and hide the Share Referral Link button. Each user gets their own link automatically.</p>
+
+      </div>
+
+      <button class="btn" id="addBtn" style="margin-top:8px">Add bot</button>
+      </div>
+    </details>
+        <h3 class="list-h">Your bots</h3>
+    <div class="bot-list" id="botList"></div>
+      </section>
+
+      <section class="sec" id="earnings">
+    <div class="card">
+      <div class="section-title">Earnings</div>
+      <p class="note">Money in and out, and what the platform has kept from Aviator (stakes kept minus payouts). Deposits marked <i>auto</i> were checked by the automatic Telebirr/CBE verification.</p>
+      <div id="earnMsg" class="msg"></div>
+      <div id="earnBox"></div>
+      <div class="section-title" style="margin-top:18px">Aviator settings per bot</div>
+      <p class="note"><b>Payout reserve</b> is extra money you allow Aviator to pay winners from. Aviator never pays out more than the stakes in the round + the profit it has already made + this reserve. With a reserve of 0, a lone player can only win from other players' losses.</p>
+      <div id="avBots"></div>
+    </div>
+      </section>
+
+      <section class="sec" id="payments">
+        <div class="sec-head"><h2 class="sec-h">Payments</h2><p class="sec-sub">Review deposits and withdrawals waiting for you.</p></div>
+    <div class="card">
+      <div class="section-title">Pending deposits</div>
+      <div id="depMsg" class="msg"></div>
+      <div id="depList"></div>
+    </div>
+    <div class="card">
+      <div class="section-title">Pending withdrawals</div>
+      <div id="wdMsg" class="msg"></div>
+      <div id="wdList"></div>
+    </div>
+      </section>
+
+      <section class="sec" id="p2p">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px">
+        <div class="section-title" style="margin:0;padding:0;border:0">P2P platforms</div>
+        <button class="btn small" id="p2pAdd" type="button">Add platform</button>
+      </div>
+      <p class="note">Each platform is a desk with its own rates. The Telegram ID is the desk admin's numeric Telegram ID: only that person sees the Admin switch in the P2P Mini App, and new orders for the platform are sent to them. Ask them to send /start to the P2P bot, and to get their ID from a bot like @userinfobot.</p>
+      <div id="p2pMsg" class="msg"></div>
+      <div id="p2pList"></div>
+    </div>
+    <div class="card">
+      <div class="section-title">Pending P2P orders</div>
+      <div id="p2pOrdMsg" class="msg"></div>
+      <div id="p2pOrders"></div>
+    </div>
+      </section>
+
+      <section class="sec" id="broadcast">
+    <div class="card">
+      <div class="section-title">Broadcast message</div>
+      <div id="bcMsg" class="msg"></div>
+      <label>Send to</label>
+      <select id="bcTarget"><option value="all">All active bots</option></select>
+      <label>Message (plain text, max 4000 characters)</label>
+      <textarea id="bcText" rows="4" placeholder="Write your announcement..."></textarea>
+      <button class="btn" id="bcBtn">Send broadcast</button>
+    </div>
+      </section>
+
+      <section class="sec" id="channels">
+    <div class="card">
+      <div class="section-title">Channels &amp; groups</div>
+      <p class="note">Chats where your bot is an admin. Add the bot as an admin of a channel and it appears here automatically. The bot needs the <b>Post messages</b> permission to post.</p>
+      <div id="chMsg" class="msg"></div>
+      <div id="chList"></div>
+      <button class="btn" id="chRefresh" style="margin-top:10px">Refresh list</button>
+      <label style="margin-top:14px">Message to post (plain text, max 4000 characters)</label>
+      <textarea id="chText" rows="4" placeholder="Write the post..."></textarea>
+      <button class="btn" id="chPost">Post to selected</button>
+    </div>
+      </section>
+
+      <section class="sec" id="inviters">
+    <div class="card">
+      <div class="section-title">Top 5 inviters</div>
+      <div id="lbMsg" class="msg"></div>
+      <div class="grid" style="margin-bottom:4px">
+        <div>
+          <label>Bot</label>
+          <select id="lbBot"><option value="all">All bots</option></select>
+        </div>
+        <div>
+          <label>Period</label>
+          <select id="lbDays">
+            <option value="7">Last 7 days</option>
+            <option value="30">Last 30 days</option>
+            <option value="all">All time</option>
+          </select>
+        </div>
+      </div>
+      <div id="lbList"></div>
+      <p class="note" style="margin-top:8px">Ranked by invited people who finished registration (claimed their bonus). "Invited" counts everyone who joined through their link.</p>
+    </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="guardDlg">
+    <div class="section-title">Protection</div>
+    <p class="sub" id="gName" style="margin-bottom:16px"></p>
+    <label for="gHuman">Human check before the channel buttons</label>
+    <select id="gHuman">
+      <option value="off">Off</option>
+      <option value="animal">Pick the animal</option>
+      <option value="math">Simple math</option>
+    </select>
+    <div class="check"><input type="checkbox" id="gJoin" /><label for="gJoin" style="margin:0">Count the invite only after the user joined the channels</label></div>
+    <p class="note">The bot must be an admin of each channel, so it can see who joined.</p>
+    <div class="note" id="gLinks" style="margin:0 0 14px"></div>
+    <div class="divider"></div>
+    <div class="check"><input type="checkbox" id="gGate" /><label for="gGate" style="margin:0">Users must join these channels to open the games</label></div>
+    <label for="gGateLinks">Channel links (one per line)</label>
+    <textarea id="gGateLinks" rows="3" placeholder="https://t.me/yourchannel"></textarea>
+    <div class="note" id="gGateInfo" style="margin:-6px 0 14px"></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn" id="gSave">Save</button>
+      <button class="btn ghost" id="gClose">Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="editDlg">
+    <div class="section-title" style="margin-bottom:16px">Edit bot</div>
+    <div id="editMsg" class="msg"></div>
+    <label>Display name</label>
+    <input type="text" id="eName" maxlength="60" />
+    <div class="grid">
+      <div>
+        <label>Bot type</label>
+        <select id="eType">
+          <option value="bingo">Bingo</option>
+          <option value="bingoonly">Bingo only (bingo + wallet)</option>
+          <option value="invest">Niko Invest (investment platform)</option>
+          <option value="p2p">P2P platform</option>
+          <option value="store">Game store</option>
+            <option value="bonuses">Ethio Bonuses</option>
+            <option value="sales">Subscription sales bot</option>
+            <option value="toto">Toto Trade</option>
+        </select>
+      </div>
+      <div id="ePlatformWrap" class="hidden">
+        <label>P2P platform</label>
+        <select id="ePlatform"></select>
+      </div>
+      <div id="eStoreAdminWrap" class="hidden">
+        <label id="eStoreAdminLabel">Store admin Telegram ID</label>
+        <input id="eStoreAdmin" inputmode="numeric" placeholder="e.g. 123456789" autocomplete="off" />
+      </div>
+    </div>
+
+    <div id="eOnlyBox" class="hidden">
+      <div class="section-title" style="margin:14px 0 8px">Bingo only: bonus control</div>
+      <div class="check">
+        <input type="checkbox" id="eBonusOpen" />
+        <span>Registration bonus is open (new players receive the bonus amount below; untick to close it)</span>
+      </div>
+      <label>Weekly leaderboard prizes in ETB: 1st, 2nd, 3rd, 4th-10th (optional)</label>
+      <input type="text" id="eWeeklyPrizes" placeholder="1000, 700, 500, 100" />
+      <label>Release bonus (adds play-only bonus money; winnings made with it can be withdrawn)</label>
+      <div class="grid">
+        <div><input type="number" id="eRelAmount" min="1" placeholder="Amount (birr)" /></div>
+        <div><input type="text" id="eRelTg" placeholder="Telegram ID (blank = everyone)" /></div>
+      </div>
+      <button class="btn small" id="eRelBtn" type="button" style="margin-top:8px">Release bonus</button>
+      <div id="eRelMsg" class="msg"></div>
+    </div>
+
+    <div id="eRegBox">
+    <label>Bonus amount (birr)</label>
+    <input type="number" id="eBonus" min="0" />
+
+    <div class="grid">
+      <div>
+        <label>Channel username (optional)</label>
+        <input type="text" id="eChannel" placeholder="@my_channel" />
+      </div>
+      <div>
+        <label>Group username (optional)</label>
+        <input type="text" id="eGroup" placeholder="@my_group" />
+      </div>
+    </div>
+    <div class="check">
+      <input type="checkbox" id="eVerify" />
+      <span>Require membership</span>
+    </div>
+
+    <label>Buttons shown above Continue</label>
+    <div id="eLinkRows"></div>
+    <button class="btn ghost small" id="eAddLinkRow" type="button" style="margin-bottom:12px">Add button</button>
+    <div class="check">
+      <input type="checkbox" id="eRequireClicks" />
+      <span>Users must open every button before Continue works</span>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label>Continue button label</label>
+        <input type="text" id="eContinueText" />
+      </div>
+      <div>
+        <label>Redirect after claim (optional)</label>
+        <input type="text" id="eContinueUrl" placeholder="https://t.me/YourApp/launch?startapp=..." />
+      </div>
+    </div>
+
+    <label>Referral bonus (birr)</label>
+    <input type="number" id="eReferralBonus" min="0" />
+    <p class="note">0 disables the referral program for this bot.</p>
+
+    <div class="divider"></div>
+
+    <div class="grid">
+      <div>
+        <label>Bingo display name</label>
+        <input type="text" id="eBingoName" maxlength="40" placeholder="Bingo" />
+      </div>
+      <div>
+        <label>Payout % of pool to winner</label>
+        <input type="number" id="eBingoPayoutPct" min="1" max="100" placeholder="80" />
+      </div>
+    </div>
+    <label>Stakes offered (birr, comma-separated)</label>
+    <input type="text" id="eBingoStakes" placeholder="10, 20, 50, 100" />
+    <div class="check">
+      <input type="checkbox" id="eBingoEnabled" />
+      <span>Bingo enabled for this bot</span>
+    </div>
+
+    <div class="grid" style="margin-top:8px">
+      <div>
+        <label>Telebirr deposit number</label>
+        <input type="text" id="eDepositPhone" placeholder="0930008319" />
+      </div>
+      <div>
+        <label>Min lifetime deposit to unlock withdrawals (birr)</label>
+        <input type="number" id="eWithdrawMin" min="0" placeholder="100" />
+      </div>
+    </div>
+
+    </div>
+
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn" id="eSave">Save</button>
+      <button class="btn ghost" id="eCancel">Cancel</button>
+    </div>
+  </dialog>
+
+  <dialog id="p2pDlg">
+    <div class="section-title" style="margin-bottom:16px" id="pTitle">Add platform</div>
+    <div id="pMsg" class="msg"></div>
+    <label>Platform name</label>
+    <input type="text" id="pName" maxlength="40" placeholder="Binance P2P" />
+    <div class="grid">
+      <div>
+        <label>Telegram ID (desk admin)</label>
+        <input type="text" id="pTgId" inputmode="numeric" placeholder="482915637" autocomplete="off" />
+      </div>
+      <div>
+        <label>Telegram username (optional)</label>
+        <input type="text" id="pTgUser" placeholder="@desk_name" autocomplete="off" />
+      </div>
+    </div>
+    <p class="note">The username is only used for the chat link customers see. Access is decided by the numeric ID.</p>
+    <div class="grid">
+      <div>
+        <label>Buy rate (ETB per USDT, customer pays)</label>
+        <input type="number" id="pBuy" step="0.01" min="0" />
+      </div>
+      <div>
+        <label>Sell rate (ETB per USDT, customer receives)</label>
+        <input type="number" id="pSell" step="0.01" min="0" />
+      </div>
+    </div>
+    <p class="note">The sell rate must be lower than the buy rate.</p>
+    <div class="check">
+      <input type="checkbox" id="pActive" checked />
+      <span>Open for trading</span>
+    </div>
+    <div class="divider"></div>
+    <div class="grid">
+      <div><label>Telebirr phone</label><input type="text" id="pTbPhone" /></div>
+      <div><label>Telebirr name</label><input type="text" id="pTbName" /></div>
+    </div>
+    <div class="grid">
+      <div><label>CBE account</label><input type="text" id="pCbeAcc" inputmode="numeric" /></div>
+      <div><label>CBE name</label><input type="text" id="pCbeName" /></div>
+    </div>
+    <label>Binance UID (customers send USDT here)</label>
+    <input type="text" id="pBinance" inputmode="numeric" />
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="btn" id="pSave">Save</button>
+      <button class="btn ghost" id="pCancel">Cancel</button>
+    </div>
+  </dialog>
+
+  <script>
+    // Set this to your backend URL
+    const API_URL = 'https://gmae-production-90b6f4b7.up.railway.app';
+
+    const $ = (id) => document.getElementById(id);
+    const show = (el, text, type) => { el.textContent = text; el.className = `msg ${type}`; };
+    const hide = (el) => { el.className = 'msg'; };
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    let token = localStorage.getItem('admin_token');
+    let botsCache = [];
+
+    async function api(path, method = 'GET', body) {
+      const res = await fetch(`${API_URL}${path}`, {
+        method,
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: body ? JSON.stringify(body) : undefined,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401 && path !== '/api/admin/login') { logout(); throw new Error('Session expired'); }
+      if (!res.ok) throw new Error(data.error || 'Request failed');
+      return data;
+    }
+
+    function logout() {
+      localStorage.removeItem('admin_token');
+      token = null;
+      $('dashView').classList.add('hidden');
+      $('loginView').classList.remove('hidden');
+    }
+
+    function enterDashboard() {
+      $('loginView').classList.add('hidden');
+      $('dashView').classList.remove('hidden');
+      loadP2p().finally(() => loadBots().then(loadChannels));
+      loadP2pOrders();
+      loadDeposits();
+      loadWithdrawals();
+      loadEarnings();
+      setInterval(() => { loadDeposits(); loadWithdrawals(); loadP2pOrders(); }, 15000);
+      setInterval(loadEarnings, 60000);
+    }
+
+    $('loginBtn').onclick = async () => {
+      hide($('loginMsg'));
+      try {
+        const r = await api('/api/admin/login', 'POST', { password: $('password').value });
+        token = r.token;
+        localStorage.setItem('admin_token', token);
+        $('password').value = '';
+        enterDashboard();
+      } catch (e) { show($('loginMsg'), e.message, 'error'); }
+    };
+    $('password').addEventListener('keydown', (e) => e.key === 'Enter' && $('loginBtn').click());
+    $('logoutBtn').onclick = logout;
+
+    /* ---------------- dynamic button-row editor ---------------- */
+    // Each row is a plain object {text, url}. We render inputs, and
+    // serialize back to the "text | url" per-line format the API expects.
+
+    function renderLinkRows(containerId, rows) {
+      const el = $(containerId);
+      el.innerHTML = rows.map((r, i) => `
+        <div class="link-row" data-i="${i}">
+          <input type="text" class="lr-text" placeholder="Button label" value="${esc(r.text || '')}" style="flex:1" />
+          <input type="text" class="lr-url" placeholder="https://..." value="${esc(r.url || '')}" style="flex:2" />
+          <button type="button" class="btn ghost small lr-remove">Remove</button>
+        </div>
+      `).join('') || '<p class="note" style="margin-bottom:10px">No buttons yet.</p>';
+
+      el.querySelectorAll('.lr-remove').forEach((btn) => {
+        btn.onclick = () => {
+          rows.splice(Number(btn.closest('.link-row').dataset.i), 1);
+          renderLinkRows(containerId, rows);
+        };
+      });
+    }
+
+    function readLinkRows(containerId) {
+      return [...document.querySelectorAll(`#${containerId} .link-row`)].map((row) => ({
+        text: row.querySelector('.lr-text').value.trim(),
+        url: row.querySelector('.lr-url').value.trim(),
+      }));
+    }
+
+    function linksToText(rows) {
+      return rows.filter((r) => r.text && r.url).map((r) => `${r.text} | ${r.url}`).join('\n');
+    }
+
+    function textToLinks(text) {
+      return String(text || '').split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
+        const i = l.indexOf('|');
+        return i === -1 ? { text: '', url: l } : { text: l.slice(0, i).trim(), url: l.slice(i + 1).trim() };
+      });
+    }
+
+    let addRows = [];
+    $('addLinkRow').onclick = () => {
+      addRows = readLinkRows('linkRows');
+      addRows.push({ text: '', url: '' });
+      renderLinkRows('linkRows', addRows);
+    };
+    renderLinkRows('linkRows', addRows);
+
+    let editRows = [];
+    $('eAddLinkRow').onclick = () => {
+      editRows = readLinkRows('eLinkRows');
+      editRows.push({ text: '', url: '' });
+      renderLinkRows('eLinkRows', editRows);
+    };
+
+    /* ---------------- top inviters ---------------- */
+
+    function whoLabel(r) {
+      if (r.username) return '@' + esc(r.username);
+      if (r.first_name) return esc(r.first_name);
+      return 'User ' + r.telegram_id;
+    }
+
+    function ago(iso) {
+      if (!iso) return '';
+      const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+      if (s < 3600) return Math.max(1, Math.round(s / 60)) + 'm ago';
+      if (s < 86400) return Math.round(s / 3600) + 'h ago';
+      return Math.round(s / 86400) + 'd ago';
+    }
+
+    async function loadLeaderboard() {
+      hide($('lbMsg'));
+      const qs = `bot_id=${encodeURIComponent($('lbBot').value)}&days=${encodeURIComponent($('lbDays').value)}`;
+      try {
+        const rows = await api(`/api/admin/top-inviters?${qs}`);
+        $('lbList').innerHTML = rows.length ? rows.map((r, i) => `
+          <div class="lb-row">
+            <div class="lb-rank">${i + 1}</div>
+            <div class="lb-who">
+              <div class="lb-name">${whoLabel(r)}</div>
+              <div class="lb-sub">${esc(r.bot_name)} · last invite ${ago(r.last_invite)}</div>
+            </div>
+            <div class="lb-num"><strong>${r.completed}</strong><span>completed</span></div>
+            <div class="lb-num"><strong>${r.invited}</strong><span>invited</span></div>
+          </div>`).join('')
+          : '<p class="note" style="margin:8px 0 0">No invites in this period yet.</p>';
+      } catch (e) {
+        $('lbList').innerHTML = '';
+        show($('lbMsg'), e.message, 'error');
+      }
+    }
+    $('lbBot').onchange = loadLeaderboard;
+    $('lbDays').onchange = loadLeaderboard;
+
+    /* ---------------- bot list ---------------- */
+
+    let GUARD = {};
+    async function loadBots() {
+      try {
+        const bots = await api('/api/admin/bots');
+        botsCache = bots;
+        GUARD = await api('/api/admin/guard').catch(() => ({}));
+        fillTargets();
+        fillLeaderboardBots();
+        loadLeaderboard();
+        $('botList').innerHTML = bots.length ? bots.map(botCard).join('') :
+          '<div class="card"><p class="sub" style="margin:0">No bots yet. Add your first one above.</p></div>';
+      } catch (e) { console.error(e); }
+    }
+
+    function botCard(b) {
+      if (b.bot_type === 'p2p') return p2pBotCard(b);
+      if (b.bot_type === 'store') return storeBotCard(b);
+      if (b.bot_type === 'bonuses') return bonusesBotCard(b);
+      if (b.bot_type === 'sales') return salesBotCard(b);
+      if (b.bot_type === 'toto') return totoBotCard(b);
+      if (b.bot_type === 'invest') return investBotCard(b);
+      const joinInfo = (b.channel || b.group_chat)
+        ? `${b.channel ? 'Channel ' + esc(b.channel) : ''}${b.channel && b.group_chat ? ' · ' : ''}${b.group_chat ? 'Group ' + esc(b.group_chat) : ''}<br/>`
+        : 'No join requirement<br/>';
+      return `
+        <div class="card bot">
+          <div>
+            <h3>${esc(b.name)}
+              <span class="badge ${b.active ? 'on' : 'off'}">${b.active ? 'Active' : 'Paused'}</span>${guardBadges(b.id)}
+            </h3>
+            <div class="meta">
+              <a href="https://t.me/${b.bot_username}" target="_blank">@${b.bot_username}</a>
+              · Token ${b.token_preview}<br/>
+              ${joinInfo}
+              ${b.bonus} birr · ${b.users} users · ${b.claimed} claimed · ${(b.extra_links || []).length} buttons${b.require_all_clicks ? ' (all required)' : ''}<br/>
+              ${b.referral_bonus > 0 ? `Referral: ${b.referral_bonus} birr per invite` : 'Referral program off'}<br/>
+              ${esc(b.bingo_name)} ${b.bingo_enabled ? '(enabled)' : '(disabled)'} · stakes ${(b.bingo_stakes || []).join('/')} birr · ${b.bingo_payout_pct}% payout · withdraw after ${b.withdraw_min_deposit} birr deposited
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn ghost small" onclick="editBot(${b.id})">Edit</button>
+            <button class="btn ghost small" onclick="changeToken(${b.id})">Change token</button>
+            <button class="btn ghost small" onclick="openGuard(${b.id})">Protection</button>
+            <button class="btn ghost small" onclick="toggle(${b.id}, ${!b.active})">${b.active ? 'Pause' : 'Resume'}</button>
+            <button class="btn danger small" onclick="removeBot(${b.id}, '${esc(b.name).replace(/'/g, "\\'")}')">Delete</button>
+          </div>
+        </div>`;
+    }
+
+    $('addBtn').onclick = async () => {
+      hide($('addMsg'));
+      $('addBtn').disabled = true;
+      $('addBtn').textContent = 'Adding...';
+      try {
+        await api('/api/admin/bots', 'POST', {
+          name: $('name').value.trim(),
+          token: $('token').value.trim(),
+          channel: $('channel').value.trim(),
+          group_chat: $('group').value.trim(),
+          bonus: Number($('bonus').value),
+          verify: $('verify').checked,
+          extra_links: linksToText(readLinkRows('linkRows')),
+          require_all_clicks: $('requireClicks').checked,
+          continue_text: $('continueText').value.trim() || 'Continue',
+          continue_url: $('continueUrl').value.trim(),
+          referral_bonus: Number($('referralBonus').value) || 0,
+          bot_type: $('botType').value,
+          p2p_platform_id: $('botType').value === 'p2p' ? Number($('p2pPlatform').value) : null,
+          store_admin_telegram_id: ['store', 'bonuses', 'sales', 'toto', 'lobby', 'invest'].includes($('botType').value) ? $('storeAdminId').value.trim() : null,
+        });
+        show($('addMsg'), 'Bot added and running.', 'success');
+        ['name', 'token', 'channel', 'group', 'continueUrl', 'storeAdminId'].forEach((i) => ($(i).value = ''));
+        $('bonus').value = 20;
+        $('continueText').value = 'Continue';
+        $('referralBonus').value = 10;
+        $('requireClicks').checked = true;
+        addRows = [];
+        renderLinkRows('linkRows', addRows);
+        loadBots();
+      } catch (e) { show($('addMsg'), e.message, 'error'); }
+      $('addBtn').disabled = false;
+      $('addBtn').textContent = 'Add bot';
+    };
+
+    async function toggle(id, active) {
+      try { await api(`/api/admin/bots/${id}`, 'PATCH', { active }); loadBots(); }
+      catch (e) { alert(e.message); }
+    }
+
+    function fillLeaderboardBots() {
+      const cur = $('lbBot').value || 'all';
+      $('lbBot').innerHTML = '<option value="all">All bots</option>' +
+        botsCache.map((b) => `<option value="${b.id}">${esc(b.name)}</option>`).join('');
+      if ([...$('lbBot').options].some((o) => o.value === cur)) $('lbBot').value = cur;
+    }
+
+    function fillTargets() {
+      const cur = $('bcTarget').value || 'all';
+      $('bcTarget').innerHTML = '<option value="all">All active bots</option>' +
+        botsCache.filter((b) => b.active)
+          .map((b) => `<option value="${b.id}">${esc(b.name)} (${b.users} users)</option>`).join('');
+      if ([...$('bcTarget').options].some((o) => o.value === cur)) $('bcTarget').value = cur;
+    }
+
+    let editId = null;
+    function editBot(id) {
+      const b = botsCache.find((x) => x.id === id);
+      if (!b) return;
+      editId = id;
+      hide($('editMsg'));
+      $('eName').value = b.name;
+      $('eBonus').value = b.bonus;
+      $('eChannel').value = b.channel || '';
+      $('eGroup').value = b.group_chat || '';
+      $('eVerify').checked = !!b.verify;
+      $('eRequireClicks').checked = b.require_all_clicks !== false;
+      $('eContinueText').value = b.continue_text || 'Continue';
+      $('eContinueUrl').value = b.continue_url || '';
+      $('eReferralBonus').value = b.referral_bonus ?? 10;
+      $('eBingoName').value = b.bingo_name || 'Bingo';
+      $('eBingoPayoutPct').value = b.bingo_payout_pct ?? 80;
+      $('eBingoStakes').value = (b.bingo_stakes || [10, 20, 50, 100]).join(', ');
+      $('eBingoEnabled').checked = b.bingo_enabled !== false;
+      $('eDepositPhone').value = b.deposit_phone || '0930008319';
+      $('eWithdrawMin').value = b.withdraw_min_deposit ?? 100;
+      $('eType').value = b.bot_type || 'bingo';
+      $('eBonusOpen').checked = b.bonus_open !== false;
+      $('eWeeklyPrizes').value = (b.weekly_prizes || []).join(', ');
+      hide($('eRelMsg')); $('eRelAmount').value = ''; $('eRelTg').value = '';
+      $('eStoreAdmin').value = b.store_admin_telegram_id || '';
+      fillPlatformSelect('ePlatform', b.p2p_platform_id);
+      syncEditType();
+      editRows = textToLinks((b.extra_links || []).map((l) => `${l.text} | ${l.url}`).join('\n'));
+      renderLinkRows('eLinkRows', editRows);
+      $('editDlg').showModal();
+    }
+    $('eCancel').onclick = () => $('editDlg').close();
+    $('eSave').onclick = async () => {
+      hide($('editMsg'));
+      if (['store', 'bonuses', 'sales', 'toto', 'invest'].includes($('eType').value)) {
+        try {
+          await api(`/api/admin/bots/${editId}`, 'PATCH', { name: $('eName').value.trim(), bot_type: $('eType').value, store_admin_telegram_id: $('eStoreAdmin').value.trim() });
+          $('editDlg').close();
+          loadBots();
+        } catch (e) { show($('editMsg'), e.message, 'error'); }
+        return;
+      }
+      if ($('eType').value === 'p2p') {
+        try {
+          await api(`/api/admin/bots/${editId}`, 'PATCH', {
+            name: $('eName').value.trim(), bot_type: 'p2p', p2p_platform_id: Number($('ePlatform').value) || null,
+          });
+          $('editDlg').close();
+          loadBots();
+        } catch (e) { show($('editMsg'), e.message, 'error'); }
+        return;
+      }
+      if ($('eBonus').value === '' || Number($('eBonus').value) < 0) {
+        return show($('editMsg'), 'Enter a valid bonus amount', 'error');
+      }
+      try {
+        await api(`/api/admin/bots/${editId}`, 'PATCH', {
+          bot_type: $('eType').value === 'bingoonly' ? 'bingoonly' : 'bingo',
+          name: $('eName').value.trim(),
+          bonus: Number($('eBonus').value),
+          channel: $('eChannel').value.trim(),
+          group_chat: $('eGroup').value.trim(),
+          verify: $('eVerify').checked,
+          extra_links: linksToText(readLinkRows('eLinkRows')),
+          require_all_clicks: $('eRequireClicks').checked,
+          continue_text: $('eContinueText').value.trim() || 'Continue',
+          continue_url: $('eContinueUrl').value.trim(),
+          referral_bonus: Number($('eReferralBonus').value) || 0,
+          bingo_name: $('eBingoName').value.trim() || 'Bingo',
+          bingo_enabled: $('eBingoEnabled').checked,
+          bingo_stakes: $('eBingoStakes').value.split(',').map((s) => Number(s.trim())).filter((n) => n > 0),
+          bingo_payout_pct: Number($('eBingoPayoutPct').value) || 80,
+          deposit_phone: $('eDepositPhone').value.trim() || '0930008319',
+          withdraw_min_deposit: Number($('eWithdrawMin').value) || 0,
+          ...($('eType').value === 'bingoonly' ? { bonus_open: $('eBonusOpen').checked, weekly_prizes: $('eWeeklyPrizes').value } : {}),
+        });
+        $('editDlg').close();
+        loadBots();
+      } catch (e) { show($('editMsg'), e.message, 'error'); }
+    };
+
+    $('eRelBtn').onclick = async () => {
+      hide($('eRelMsg'));
+      const amount = Number($('eRelAmount').value);
+      const tgv = $('eRelTg').value.trim();
+      if (!(amount > 0)) return show($('eRelMsg'), 'Enter the bonus amount', 'error');
+      const ask = tgv ? `Release ${amount} birr bonus to Telegram ID ${tgv}?` : `Release ${amount} birr bonus to EVERY registered player of this bot?`;
+      if (!confirm(ask)) return;
+      $('eRelBtn').disabled = true;
+      try {
+        const r = await api(`/api/admin/bots/${editId}/release-bonus`, 'POST', { amount, telegram_id: tgv || null, all: !tgv, notify: true });
+        show($('eRelMsg'), `Released ${amount} birr to ${r.count} player(s).`, 'success');
+      } catch (e) { show($('eRelMsg'), e.message, 'error'); }
+      $('eRelBtn').disabled = false;
+    };
+
+    let pollTimer;
+    $('bcBtn').onclick = async () => {
+      hide($('bcMsg'));
+      const text = $('bcText').value.trim();
+      if (!text) return show($('bcMsg'), 'Write a message first', 'error');
+      const target = $('bcTarget').value;
+      const count = target === 'all'
+        ? botsCache.filter((b) => b.active).reduce((n, b) => n + b.users, 0)
+        : ((botsCache.find((b) => String(b.id) === target) || {}).users || 0);
+      if (!confirm(`Send this message to about ${count} users?`)) return;
+      $('bcBtn').disabled = true;
+      try {
+        const { id, total } = await api('/api/admin/broadcast', 'POST', { text, bot_id: target });
+        show($('bcMsg'), `Sending to ${total} users...`, 'success');
+        pollBroadcast(id);
+      } catch (e) {
+        show($('bcMsg'), e.message, 'error');
+        $('bcBtn').disabled = false;
+      }
+    };
+
+    function pollBroadcast(id) {
+      clearInterval(pollTimer);
+      pollTimer = setInterval(async () => {
+        try {
+          const j = await api(`/api/admin/broadcast/${id}`);
+          show($('bcMsg'), `${j.done ? 'Done' : 'Sending'}: ${j.sent} sent, ${j.failed} failed of ${j.total}`, 'success');
+          if (j.done) {
+            clearInterval(pollTimer);
+            $('bcBtn').disabled = false;
+            if (j.sent) $('bcText').value = '';
+          }
+        } catch (e) {
+          clearInterval(pollTimer);
+          show($('bcMsg'), e.message, 'error');
+          $('bcBtn').disabled = false;
+        }
+      }, 1500);
+    }
+
+    /* ---------------- channels & groups ---------------- */
+    let chCache = [];
+    async function loadChannels() {
+      try {
+        chCache = await api('/api/admin/channels');
+        const box = $('chList');
+        if (!chCache.length) {
+          box.innerHTML = '<p class="sub" style="margin:0">No channels yet. Add your bot as an admin of a channel and it will show up here.</p>';
+          return;
+        }
+        box.innerHTML = chCache.map((c, i) => {
+          const bot = (botsCache.find((b) => b.id === c.bot_id) || {});
+          const where = c.username ? '@' + c.username : String(c.chat_id);
+          const kind = c.chat_type === 'channel' ? 'Channel' : 'Group';
+          const ok = c.can_post;
+          return `<label style="display:flex;gap:10px;align-items:flex-start;margin:8px 0;${ok ? '' : 'opacity:.55'}">
+            <input type="checkbox" class="chBox" data-i="${i}" ${ok ? '' : 'disabled'} style="width:auto;margin-top:4px" />
+            <span><b>${esc(c.title || where)}</b><br/>
+            <span class="sub">${kind} · ${esc(where)} · via ${esc(bot.name || 'bot #' + c.bot_id)}${ok ? '' : ' · cannot post (make the bot an admin with Post messages)'}</span></span>
+          </label>`;
+        }).join('');
+      } catch (e) { show($('chMsg'), e.message, 'error'); }
+    }
+
+    $('chRefresh').onclick = async () => {
+      hide($('chMsg'));
+      $('chRefresh').disabled = true;
+      try {
+        const r = await api('/api/admin/channels/refresh', 'POST');
+        show($('chMsg'), `Checked ${r.checked}, removed ${r.removed}`, 'success');
+        await loadChannels();
+      } catch (e) { show($('chMsg'), e.message, 'error'); }
+      $('chRefresh').disabled = false;
+    };
+
+    $('chPost').onclick = async () => {
+      hide($('chMsg'));
+      const text = $('chText').value.trim();
+      if (!text) return show($('chMsg'), 'Write a message first', 'error');
+      const targets = [...document.querySelectorAll('.chBox:checked')]
+        .map((b) => chCache[Number(b.dataset.i)])
+        .map((c) => ({ bot_id: c.bot_id, chat_id: c.chat_id }));
+      if (!targets.length) return show($('chMsg'), 'Pick at least one channel', 'error');
+      if (!confirm(`Post this message to ${targets.length} channel(s)?`)) return;
+      $('chPost').disabled = true;
+      try {
+        const r = await api('/api/admin/channels/post', 'POST', { text, targets });
+        const bad = r.results.filter((x) => !x.ok).map((x) => `${x.title || x.chat_id}: ${x.error}`);
+        show($('chMsg'), `Posted to ${r.sent}, failed ${r.failed}` + (bad.length ? ' — ' + bad.join('; ') : ''), r.failed ? 'error' : 'success');
+        if (r.sent) $('chText').value = '';
+      } catch (e) { show($('chMsg'), e.message, 'error'); }
+      $('chPost').disabled = false;
+    };
+
+    function guardBadges(id) {
+      const g = GUARD[id] || {};
+      const h = { animal: 'Human check: animal', math: 'Human check: math' }[g.human];
+      return `${h ? `<span class="badge on">${h}</span>` : ''}${g.join ? '<span class="badge on">Join check</span>' : ''}${g.gate ? '<span class="badge on">Games gate</span>' : ''}`;
+    }
+
+    async function openGuard(id) {
+      const b = botsCache.find((x) => x.id === id) || {};
+      const g = GUARD[id] || { human: 'off', join: false };
+      $('gName').textContent = b.name || '';
+      $('gHuman').value = g.human || 'off';
+      $('gJoin').checked = !!g.join;
+      $('gGate').checked = !!g.gate;
+      $('gGateLinks').value = (g.gate_links || []).join('\n');
+      $('gGateInfo').textContent = '';
+      $('gLinks').textContent = 'Checking the channels…';
+      $('guardDlg').showModal();
+      $('gClose').onclick = () => $('guardDlg').close();
+      $('gSave').onclick = async () => {
+        try {
+          await api(`/api/admin/guard/${id}`, 'POST', { human: $('gHuman').value, join: $('gJoin').checked, gate: $('gGate').checked, gate_links: $('gGateLinks').value });
+          $('guardDlg').close();
+          loadBots();
+        } catch (e) { alert(e.message); }
+      };
+      try {
+        const r = await api(`/api/admin/guard/${id}/links`);
+        $('gLinks').innerHTML = r.links.length
+          ? r.links.map((l) => `${l.ok ? '✅' : '⚠️'} ${esc(l.label)}${l.ok ? '' : ' (cannot be checked: the bot is not an admin there, or it is not a channel link)'}`).join('<br>')
+          : 'No channel links to check.';
+        $('gGateInfo').innerHTML = (r.gate || []).map((l) => `${l.ok ? '✅' : '⚠️'} ${esc(l.label)}${l.ok ? '' : ' (add the bot as an admin there, or it cannot be checked)'}`).join('<br>');
+      } catch (_) { $('gLinks').textContent = ''; }
+    }
+
+    async function changeToken(id) {
+      const t = (prompt('Paste the NEW BotFather token for this bot:') || '').trim();
+      if (!t) return;
+      try {
+        let r;
+        try { r = await api(`/api/admin/bots/${id}/token`, 'POST', { token: t }); }
+        catch (e) {
+          if (!String(e.message).startsWith('DIFFERENT_BOT:')) throw e;
+          const [, nu, old] = e.message.split(':');
+          if (!confirm(`This token belongs to ${nu}, but this bot is currently ${old}.\n\nPlayers will have to use ${nu} from now on. Switch anyway?`)) return;
+          r = await api(`/api/admin/bots/${id}/token`, 'POST', { token: t, confirm: true });
+        }
+        alert(`Token updated. This bot is now @${r.bot_username}.`);
+        loadBots();
+      } catch (e) { alert(e.message); }
+    }
+
+    async function removeBot(id, name) {
+      if (!confirm(`Delete "${name}" and all its users? This cannot be undone.`)) return;
+      try { await api(`/api/admin/bots/${id}`, 'DELETE'); loadBots(); }
+      catch (e) { alert(e.message); }
+    }
+
+
+    /* ---------------- earnings + aviator settings ---------------- */
+    const etb = (n) => Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    async function loadEarnings() {
+      hide($('earnMsg'));
+      try {
+        const e = await api('/api/admin/aviator/earnings');
+        const box = (label, val, sub) => `<div class="card" style="padding:12px;text-align:center;margin:0"><div class="note" style="margin:0">${label}</div><div style="font-size:21px;font-weight:800;margin:4px 0">${etb(val)}</div>${sub ? `<div class="note" style="margin:0">${sub}</div>` : ''}</div>`;
+        $('earnBox').innerHTML = `
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            ${box('Aviator profit (all time)', e.aviator_profit, `today ${etb(e.aviator_profit_today)}`)}
+            ${box('Total deposited', e.deposits_total, `auto-verified ${etb(e.deposits_auto)}`)}
+            ${box('Paid out to players', e.withdrawn_total, `waiting ${etb(e.withdraw_pending)}`)}
+            ${box('Money in player wallets (Aviator)', e.aviator_players_money, `${e.aviator_rounds} rounds played`)}
+            ${box('Aviator staked', e.aviator_staked, `paid back ${etb(e.aviator_paid)}`)}
+            ${box('Deposited today', e.deposits_today, `Aviator ${etb(e.deposits_aviator)} · Bingo ${etb(e.deposits_bingo)}`)}
+          </div>
+          <div class="note" style="margin-top:10px">Cash kept (deposits − withdrawals paid): <b>${etb(e.deposits_total - e.withdrawn_total)}</b> ETB</div>
+          ${(e.per_bot || []).map((b) => `<div class="note" style="margin:4px 0"><b>${esc(b.name)}</b> · deposits ${etb(b.deposits)} · withdrawn ${etb(b.withdrawn)} · Aviator profit ${etb(b.aviator_profit)}</div>`).join('')}`;
+        const bots = await api('/api/admin/aviator/bots');
+        $('avBots').innerHTML = bots.length ? bots.map((b) => `
+          <div class="card bot" style="margin-bottom:8px;display:block">
+            <h3>${esc(b.name)} <span class="badge ${b.aviator_enabled === false ? 'off' : ''}">${b.aviator_enabled === false ? 'Aviator off' : 'Aviator on'}</span></h3>
+            <div class="meta">Aviator profit so far: <b>${etb(b.profit)}</b> ETB</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+              <div><label>Payout reserve (ETB)</label><input type="number" id="av_res_${b.id}" value="${b.aviator_reserve ?? 0}"></div>
+              <div style="grid-column:1/-1"><label>Bot admin Telegram ID (can open the Admin tab in the app)</label><input type="text" id="av_admin_${b.id}" value="${esc(b.admin_telegram_id || '')}" inputmode="numeric" placeholder="e.g. 123456789"></div>
+              <div><label>Agent name shown to players</label><input type="text" id="av_holder_${b.id}" value="${esc(b.deposit_holder || '')}" placeholder="e.g. Baqale"></div>
+              <div><label>CBE account (optional)</label><input type="text" id="av_cbe_${b.id}" value="${esc(b.deposit_cbe_account || '')}" placeholder="for CBE deposits"></div>
+              <div><label>Min bet</label><input type="number" id="av_min_${b.id}" value="${b.aviator_min_bet ?? 5}"></div>
+              <div><label>Max bet</label><input type="number" id="av_max_${b.id}" value="${b.aviator_max_bet ?? 5000}"></div>
+            </div>
+            <div class="actions" style="margin-top:10px">
+              <button class="btn small" onclick="saveAviatorBot(${b.id}, ${b.aviator_enabled === false ? 'true' : 'false'}, false)">Save</button>
+              <button class="btn small" onclick="saveAviatorBot(${b.id}, ${b.aviator_enabled === false ? 'true' : 'false'}, true)">${b.aviator_enabled === false ? 'Turn Aviator on' : 'Turn Aviator off'}</button>
+            </div>
+          </div>`).join('') : '<p class="note">No game bots yet.</p>';
+      } catch (err) { show($('earnMsg'), err.message, 'error'); }
+    }
+
+    async function saveAviatorBot(id, wasOff, toggle) {
+      try {
+        await api(`/api/admin/aviator/bots/${id}`, 'POST', {
+          aviator_enabled: toggle ? wasOff : !wasOff,
+          aviator_reserve: $(`av_res_${id}`).value, aviator_min_bet: $(`av_min_${id}`).value,
+          aviator_max_bet: $(`av_max_${id}`).value, deposit_cbe_account: $(`av_cbe_${id}`).value,
+          deposit_holder: $(`av_holder_${id}`).value, admin_telegram_id: $(`av_admin_${id}`).value,
+        });
+        loadEarnings();
+      } catch (err) { alert(err.message); }
+    }
+
+    /* ---------------- deposits / withdrawals queues ---------------- */
+
+    function whoBrief(row) {
+      return `Bot: ${esc(row.botName)} · Telegram ID <code>${row.telegramId}</code>`;
+    }
+
+    async function loadDeposits() {
+      hide($('depMsg'));
+      try {
+        const rows = await api('/api/admin/deposits?status=pending');
+        $('depList').innerHTML = rows.length ? rows.map((d) => `
+          <div class="card bot" style="margin-bottom:8px">
+            <div>
+              <h3>${d.amount} birr <span class="badge off">pending</span> <span class="badge">Games wallet</span></h3>
+              <div class="meta">${whoBrief(d)} · ${ago(d.createdAt)}<br/>
+                Ref: <code>${esc(d.reference || '(none provided)')}</code></div>
+            </div>
+            <div class="actions">
+              <button class="btn small" onclick="approveDeposit(${d.id})">Approve</button>
+              <button class="btn danger small" onclick="rejectDeposit(${d.id})">Reject</button>
+            </div>
+          </div>`).join('') : '<p class="note" style="margin:8px 0 0">No pending deposits.</p>';
+      } catch (e) { show($('depMsg'), e.message, 'error'); }
+    }
+
+    async function approveDeposit(id) {
+      if (!confirm('Confirm you received this Telebirr payment and approve it?')) return;
+      try { await api(`/api/admin/deposits/${id}/approve`, 'POST'); loadDeposits(); }
+      catch (e) { alert(e.message); }
+    }
+    async function rejectDeposit(id) {
+      if (!confirm('Reject this deposit request?')) return;
+      try { await api(`/api/admin/deposits/${id}/reject`, 'POST'); loadDeposits(); }
+      catch (e) { alert(e.message); }
+    }
+
+    async function loadWithdrawals() {
+      hide($('wdMsg'));
+      try {
+        const rows = await api('/api/admin/withdrawals?status=pending');
+        $('wdList').innerHTML = rows.length ? rows.map((w) => `
+          <div class="card bot" style="margin-bottom:8px">
+            <div>
+              <h3>${w.amount} birr <span class="badge off">pending</span></h3>
+              <div class="meta">${whoBrief(w)} · to <code>${esc(w.phone)}</code> · ${ago(w.createdAt)}</div>
+            </div>
+            <div class="actions">
+              <button class="btn small" onclick="markWithdrawalPaid(${w.id})">Mark paid</button>
+              <button class="btn danger small" onclick="rejectWithdrawal(${w.id})">Reject &amp; refund</button>
+            </div>
+          </div>`).join('') : '<p class="note" style="margin:8px 0 0">No pending withdrawals.</p>';
+      } catch (e) { show($('wdMsg'), e.message, 'error'); }
+    }
+
+    async function markWithdrawalPaid(id) {
+      if (!confirm('Confirm you already sent this Telebirr payment?')) return;
+      try { await api(`/api/admin/withdrawals/${id}/paid`, 'POST'); loadWithdrawals(); }
+      catch (e) { alert(e.message); }
+    }
+    async function rejectWithdrawal(id) {
+      if (!confirm('Reject this withdrawal and refund the amount to the user\'s game balance?')) return;
+      try { await api(`/api/admin/withdrawals/${id}/reject`, 'POST'); loadWithdrawals(); }
+      catch (e) { alert(e.message); }
+    }
+
+    /* ---------------- P2P: platforms, bot type, orders ---------------- */
+
+    let p2pCache = [];
+    const money = (n) => Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function fillPlatformSelect(selectId, selected) {
+      const el = $(selectId);
+      el.innerHTML = p2pCache.length
+        ? p2pCache.map((p) => `<option value="${p.id}" ${p.id === selected ? 'selected' : ''}>${esc(p.name)} (ID ${esc(p.telegram_id)})</option>`).join('')
+        : '<option value="">Add a platform first</option>';
+    }
+
+    function syncAddType() {
+      const t = $('botType').value;
+      const p2p = t === 'p2p';
+      const noBingo = t !== 'bingo' && t !== 'bingoonly';
+      $('platformWrap').classList.toggle('hidden', !p2p);
+      $('storeAdminWrap').classList.toggle('hidden', t !== 'store' && t !== 'bonuses' && t !== 'sales' && t !== 'toto' && t !== 'lobby' && t !== 'invest');
+      $('storeAdminLabel').textContent = t === 'invest' ? 'Admin Telegram ID (opens the Admin page inside the platform)' : t === 'lobby' ? 'Lobby admin Telegram ID (gets deposit and withdrawal alerts)' : t === 'toto' ? 'Owner Telegram ID (becomes the Toto Trade superadmin)' : t === 'bonuses' ? 'Controller Telegram ID' : t === 'sales' ? 'Controller Telegram ID (optional, gets a ping when a customer asks for a person)' : 'Store admin Telegram ID';
+      $('bonusWrap').classList.toggle('hidden', noBingo);
+      $('regFields').classList.toggle('hidden', noBingo);
+      $('typeNote').textContent = t === 'invest' ? 'Niko Invest bots run an investment platform inside the app: products with daily returns, deposits, withdrawals, referrals and an Admin page. The Admin Telegram ID below opens the Admin page. The platform name can be changed there later.' : t === 'lobby' ? 'Game Lobby bots open the lobby page (lobby.html) with their own players, wallet, deposits and withdrawals. They play the same games as the Bingo bots, but the money and users stay separate.' : p2p
+        ? 'P2P bots open the Cross P2P Mini App. Their orders go to the platform\'s Telegram ID.'
+        : t === 'toto'
+          ? 'Toto Trade bots open the Toto Trader marketplace Mini App: Telegram services, TikTok coins, Stars and channel promotion, paid with Telebirr or CBE and checked automatically by verify.et. The Telegram account whose ID you enter becomes the owner and sees an Admin panel in the app (services, orders, payments, settings). Only one Toto Trade bot is allowed. Run toto.sql in Supabase once, then set your payment accounts in the app: Profile > Admin panel > Settings.'
+        : t === 'sales'
+          ? 'The subscription sales bot sends your premium packages and answers customers like an assistant. Connect it to your personal account in Telegram: Settings > Business > Chatbots (needs Telegram Premium), and turn on Business Mode for this bot in BotFather. Set the packages, payment methods and your support username on the Premium page.'
+        : t === 'bonuses'
+          ? 'Ethio Bonuses bots list tested betting platforms in a Mini App and let admins broadcast. The Telegram account whose ID you enter becomes the controller (full power). The controller adds other admins inside the bot with /addadmin. Only one Ethio Bonuses bot is allowed. Run bonuses.sql in Supabase once.'
+        : t === 'store'
+          ? 'Store bots open the eFootball store Mini App. The Telegram account whose ID you enter becomes the store admin and gets a Store / Admin switch inside the app. (Ask them to message @userinfobot to see their ID, and to press Start on this bot once.)'
+          : 'Bingo bots run the registration bonus, wallet and bingo game.';
+    }
+    function syncEditType() {
+      const t = $('eType').value;
+      $('ePlatformWrap').classList.toggle('hidden', t !== 'p2p');
+      $('eStoreAdminWrap').classList.toggle('hidden', t !== 'store' && t !== 'bonuses' && t !== 'sales' && t !== 'toto' && t !== 'lobby' && t !== 'invest');
+      $('eStoreAdminLabel').textContent = t === 'invest' ? 'Admin Telegram ID' : t === 'toto' ? 'Owner Telegram ID' : t === 'bonuses' ? 'Controller Telegram ID' : t === 'sales' ? 'Controller Telegram ID (optional)' : 'Store admin Telegram ID';
+      $('eRegBox').classList.toggle('hidden', t !== 'bingo' && t !== 'bingoonly');
+      $('eOnlyBox').classList.toggle('hidden', t !== 'bingoonly');
+    }
+    $('botType').onchange = syncAddType;
+    $('eType').onchange = syncEditType;
+
+    function storeBotCard(b) {
+      return `
+        <div class="card bot">
+          <div>
+            <h3>${esc(b.name)}
+              <span class="badge on" style="background:#1d2540;color:#8da2ff">Store</span>
+              <span class="badge ${b.active ? 'on' : 'off'}">${b.active ? 'Active' : 'Paused'}</span>
+            </h3>
+            <div class="meta">
+              <a href="https://t.me/${b.bot_username}" target="_blank">@${b.bot_username}</a> · Token ${b.token_preview}<br/>
+              Store admin ID: <b>${b.store_admin_telegram_id || 'not set'}</b><br/>
+              <a href="store-admin.html">Open store admin on computer</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn ghost small" onclick="editBot(${b.id})">Edit</button>
+            <button class="btn ghost small" onclick="changeToken(${b.id})">Change token</button>
+            <button class="btn ghost small" onclick="toggle(${b.id}, ${!b.active})">${b.active ? 'Pause' : 'Resume'}</button>
+            <button class="btn danger small" onclick="removeBot(${b.id}, '${esc(b.name).replace(/'/g, "\\'")}')">Delete</button>
+          </div>
+        </div>`;
+    }
+
+    function salesBotCard(b) {
+      return `
+        <div class="card bot">
+          <div>
+            <h3>${esc(b.name)}
+              <span class="badge on" style="background:#2a1d40;color:#c9a2ff">Subscription sales</span>
+              <span class="badge ${b.active ? 'on' : 'off'}">${b.active ? 'Active' : 'Paused'}</span>
+            </h3>
+            <div class="meta">
+              <a href="https://t.me/${b.bot_username}" target="_blank">@${b.bot_username}</a> · Token ${b.token_preview}<br/>
+              Controller ID: <b>${b.store_admin_telegram_id || 'not set (optional)'}</b><br/>
+              Connect it to your personal account: Telegram Settings &gt; Business &gt; Chatbots. Packages and payments are set on the Premium page.
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn ghost small" onclick="editBot(${b.id})">Edit</button>
+            <button class="btn ghost small" onclick="changeToken(${b.id})">Change token</button>
+            <button class="btn ghost small" onclick="toggle(${b.id}, ${!b.active})">${b.active ? 'Pause' : 'Resume'}</button>
+            <button class="btn danger small" onclick="removeBot(${b.id}, '${esc(b.name).replace(/'/g, "\\'")}')">Delete</button>
+          </div>
+        </div>`;
+    }
+
+    function investBotCard(b) {
+      return `
+        <div class="card bot">
+          <div>
+            <h3>${esc(b.name)}
+              <span class="badge on" style="background:#241b45;color:#b9a2ff">Niko Invest</span>
+              <span class="badge ${b.active ? 'on' : 'off'}">${b.active ? 'Active' : 'Paused'}</span>
+            </h3>
+            <div class="meta">
+              <a href="https://t.me/${b.bot_username}" target="_blank">@${b.bot_username}</a> · Token ${b.token_preview}<br/>
+              Admin Telegram ID: <b>${b.store_admin_telegram_id || 'not set'}</b><br/>
+              Investment platform inside the app. Products, deposits, withdrawals and the platform name are managed on its Admin page.
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn ghost small" onclick="editBot(${b.id})">Edit</button>
+            <button class="btn ghost small" onclick="changeToken(${b.id})">Change token</button>
+            <button class="btn ghost small" onclick="toggle(${b.id}, ${!b.active})">${b.active ? 'Pause' : 'Resume'}</button>
+            <button class="btn danger small" onclick="removeBot(${b.id}, '${esc(b.name).replace(/'/g, "\\'")}')">Delete</button>
+          </div>
+        </div>`;
+    }
+
+    function totoBotCard(b) {
+      return `
+        <div class="card bot">
+          <div>
+            <h3>${esc(b.name)}
+              <span class="badge on" style="background:#0f3b27;color:#22e58b">Toto Trade</span>
+              <span class="badge ${b.active ? 'on' : 'off'}">${b.active ? 'Active' : 'Paused'}</span>
+            </h3>
+            <div class="meta">
+              <a href="https://t.me/${b.bot_username}" target="_blank">@${b.bot_username}</a> · Token ${b.token_preview}<br/>
+              Owner ID: <b>${b.store_admin_telegram_id || 'not set'}</b><br/>
+              Services, orders, payments and payment accounts are managed inside the bot: open it, Profile &gt; Admin panel.
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn ghost small" onclick="editBot(${b.id})">Edit</button>
+            <button class="btn ghost small" onclick="changeToken(${b.id})">Change token</button>
+            <button class="btn ghost small" onclick="toggle(${b.id}, ${!b.active})">${b.active ? 'Pause' : 'Resume'}</button>
+            <button class="btn danger small" onclick="removeBot(${b.id}, '${esc(b.name).replace(/'/g, "\\'")}')">Delete</button>
+          </div>
+        </div>`;
+    }
+
+    function bonusesBotCard(b) {
+      return `
+        <div class="card bot">
+          <div>
+            <h3>${esc(b.name)}
+              <span class="badge on" style="background:#1d2540;color:#8da2ff">Ethio Bonuses</span>
+              <span class="badge ${b.active ? 'on' : 'off'}">${b.active ? 'Active' : 'Paused'}</span>
+            </h3>
+            <div class="meta">
+              <a href="https://t.me/${b.bot_username}" target="_blank">@${b.bot_username}</a> · Token ${b.token_preview}<br/>
+              Controller ID: <b>${b.store_admin_telegram_id || 'not set'}</b><br/>
+              Platforms and broadcasts are managed inside the bot with /help.
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn ghost small" onclick="editBot(${b.id})">Edit</button>
+            <button class="btn ghost small" onclick="changeToken(${b.id})">Change token</button>
+            <button class="btn ghost small" onclick="toggle(${b.id}, ${!b.active})">${b.active ? 'Pause' : 'Resume'}</button>
+            <button class="btn danger small" onclick="removeBot(${b.id}, '${esc(b.name).replace(/'/g, "\\'")}')">Delete</button>
+          </div>
+        </div>`;
+    }
+
+    function p2pBotCard(b) {
+      const plat = p2pCache.find((p) => p.id === b.p2p_platform_id);
+      return `
+        <div class="card bot">
+          <div>
+            <h3>${esc(b.name)}
+              <span class="badge on" style="background:#1d2540;color:#8da2ff">P2P</span>
+              <span class="badge ${b.active ? 'on' : 'off'}">${b.active ? 'Active' : 'Paused'}</span>
+            </h3>
+            <div class="meta">
+              <a href="https://t.me/${b.bot_username}" target="_blank">@${b.bot_username}</a> · Token ${b.token_preview}<br/>
+              ${plat ? `Platform ${esc(plat.name)} · desk Telegram ID <code>${esc(plat.telegram_id)}</code>` : 'No platform set. Edit this bot and choose one.'}
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn ghost small" onclick="editBot(${b.id})">Edit</button>
+            <button class="btn ghost small" onclick="changeToken(${b.id})">Change token</button>
+            <button class="btn ghost small" onclick="toggle(${b.id}, ${!b.active})">${b.active ? 'Pause' : 'Resume'}</button>
+            <button class="btn danger small" onclick="removeBot(${b.id}, '${esc(b.name).replace(/'/g, "\\'")}')">Delete</button>
+          </div>
+        </div>`;
+    }
+
+    async function loadP2p() {
+      hide($('p2pMsg'));
+      try {
+        p2pCache = await api('/api/admin/p2p/platforms');
+        fillPlatformSelect('p2pPlatform', null);
+        $('p2pList').innerHTML = p2pCache.length ? p2pCache.map((p) => `
+          <div class="card bot" style="margin-bottom:8px">
+            <div>
+              <h3>${esc(p.name)} <span class="badge ${p.active ? 'on' : 'off'}">${p.active ? 'Open' : 'Paused'}</span>${p.pending ? ` <span class="badge off">${p.pending} pending</span>` : ''}</h3>
+              <div class="meta">Buy ${money(p.buy_rate)} · Sell ${money(p.sell_rate)} ETB<br/>
+                Desk Telegram ID <code>${esc(p.telegram_id)}</code>${p.telegram_username ? ' · @' + esc(p.telegram_username) : ''}</div>
+            </div>
+            <div class="actions">
+              <button class="btn ghost small" onclick="editPlatform(${p.id})">Edit</button>
+              <button class="btn danger small" onclick="deletePlatform(${p.id}, '${esc(p.name).replace(/'/g, "\\'")}')">Delete</button>
+            </div>
+          </div>`).join('') : '<p class="note" style="margin:8px 0 0">No platforms yet. Add one to start.</p>';
+      } catch (e) {
+        $('p2pList').innerHTML = '';
+        show($('p2pMsg'), /migration|relation|schema/i.test(e.message) ? 'P2P tables are missing. Run migration_p2p.sql in Supabase.' : e.message, 'error');
+      }
+    }
+
+    let p2pEditId = null;
+    function openPlatformDialog(p) {
+      p2pEditId = p ? p.id : null;
+      hide($('pMsg'));
+      $('pTitle').textContent = p ? 'Edit platform' : 'Add platform';
+      $('pName').value = p ? p.name : '';
+      $('pTgId').value = p ? p.telegram_id : '';
+      $('pTgUser').value = p ? p.telegram_username : '';
+      $('pBuy').value = p ? p.buy_rate : '';
+      $('pSell').value = p ? p.sell_rate : '';
+      $('pActive').checked = p ? p.active : true;
+      $('pTbPhone').value = p ? p.telebirr_phone : '';
+      $('pTbName').value = p ? p.telebirr_name : '';
+      $('pCbeAcc').value = p ? p.cbe_account : '';
+      $('pCbeName').value = p ? p.cbe_name : '';
+      $('pBinance').value = p ? p.binance_uid : '';
+      $('p2pDlg').showModal();
+    }
+    function editPlatform(id) { openPlatformDialog(p2pCache.find((x) => x.id === id)); }
+    $('p2pAdd').onclick = () => openPlatformDialog(null);
+    $('pCancel').onclick = () => $('p2pDlg').close();
+    $('pSave').onclick = async () => {
+      hide($('pMsg'));
+      const body = {
+        name: $('pName').value.trim(),
+        telegram_id: $('pTgId').value.trim(),
+        telegram_username: $('pTgUser').value.trim(),
+        buy_rate: Number($('pBuy').value),
+        sell_rate: Number($('pSell').value),
+        active: $('pActive').checked,
+        telebirr_phone: $('pTbPhone').value.trim(),
+        telebirr_name: $('pTbName').value.trim(),
+        cbe_account: $('pCbeAcc').value.trim(),
+        cbe_name: $('pCbeName').value.trim(),
+        binance_uid: $('pBinance').value.trim(),
+      };
+      try {
+        await api(p2pEditId ? `/api/admin/p2p/platforms/${p2pEditId}` : '/api/admin/p2p/platforms', p2pEditId ? 'PATCH' : 'POST', body);
+        $('p2pDlg').close();
+        await loadP2p();
+        loadBots();
+      } catch (e) { show($('pMsg'), e.message, 'error'); }
+    };
+    async function deletePlatform(id, name) {
+      if (!confirm(`Delete ${name}? Bots using it will need a new platform. Past orders are kept.`)) return;
+      try { await api(`/api/admin/p2p/platforms/${id}`, 'DELETE'); await loadP2p(); loadBots(); }
+      catch (e) { alert(e.message); }
+    }
+
+    async function loadP2pOrders() {
+      hide($('p2pOrdMsg'));
+      try {
+        const rows = await api('/api/admin/p2p/orders?status=pending');
+        $('p2pOrders').innerHTML = rows.length ? rows.map((o) => `
+          <div class="card bot" style="margin-bottom:8px">
+            <div>
+              <h3>${o.type === 'buy' ? 'Buy' : 'Sell'} ${money(o.usdt_amount)} USDT <span class="badge off">pending</span></h3>
+              <div class="meta">${esc(o.code)} · ${esc(o.platform_name)} · ${money(o.etb_total)} ETB at ${money(o.rate)} · ${ago(o.created_at)}<br/>
+                Customer Telegram ID <code>${esc(o.customer_telegram_id)}</code>${o.customer_username ? ' · @' + esc(o.customer_username) : ''}<br/>
+                ${o.type === 'buy' ? `Send USDT to Binance UID <code>${esc(o.binance_uid)}</code>` : `Pay ${esc(o.payout_name)} on Telebirr <code>${esc(o.payout_phone)}</code>`}
+                ${o.proof_url ? ` · <a href="${esc(o.proof_url)}" target="_blank" rel="noopener">View proof</a>` : ''}</div>
+            </div>
+            <div class="actions">
+              <button class="btn small" onclick="p2pDecide(${o.id}, 'approve')">Approve</button>
+              <button class="btn danger small" onclick="p2pDecide(${o.id}, 'reject')">Reject</button>
+            </div>
+          </div>`).join('') : '<p class="note" style="margin:8px 0 0">No pending P2P orders.</p>';
+      } catch (e) { show($('p2pOrdMsg'), e.message, 'error'); }
+    }
+    async function p2pDecide(id, action) {
+      if (!confirm(action === 'approve' ? 'Confirm you checked the real payment and approve this order?' : 'Reject this order?')) return;
+      try { await api(`/api/admin/p2p/orders/${id}/${action}`, 'POST'); loadP2pOrders(); loadP2p(); }
+      catch (e) { alert(e.message); }
+    }
+
+    if (token) enterDashboard();
+  </script>
+  <script>
+    // Highlights the section you are reading in the navigation.
+    (function () {
+      const links = [...document.querySelectorAll('#nav a')];
+      const secs = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      if (!secs.length || !('IntersectionObserver' in window)) return;
+      const mark = (id) => links.forEach((a) => {
+        const on = a.getAttribute('href') === '#' + id;
+        a.classList.toggle('on', on);
+        if (on && a.scrollIntoView && getComputedStyle(a.parentElement).overflowX === 'auto') {
+          a.parentElement.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+        }
+      });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) mark(e.target.id); });
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      secs.forEach((el) => io.observe(el));
+      mark(secs[0].id);
+    })();
+  </script>
+</body>
+</html>
