@@ -31,26 +31,191 @@
             gap: 14px;
         }
         .hidden { display: none !important; }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .items-stretch { align-items: stretch; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-end { justify-content: flex-end; }
+        .flex-1 { flex: 1; }
+        .flex-shrink-0 { flex-shrink: 0; }
+        .flex-none { flex: none; }
+        .flex-wrap { flex-wrap: wrap; }
+        .grid { display: grid; }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        .grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+        .col-span-3 { grid-column: span 3 / span 3; }
+        .col-span-5 { grid-column: span 5 / span 5; }
+        .col-span-6 { grid-column: span 6 / span 6; }
+        .col-span-7 { grid-column: span 7 / span 7; }
+        .gap-1 { gap: 4px; } .gap-1\.5 { gap: 6px; } .gap-2 { gap: 8px; } .gap-2\.5 { gap: 10px; }
+        .gap-3 { gap: 12px; } .gap-3\.5 { gap: 14px; } .gap-4 { gap: 16px; }
+        .w-full { width: 100%; } .h-full { height: 100%; }
+        .w-5 { width: 20px; } .h-5 { height: 20px; }
+        .w-6 { width: 24px; } .h-6 { height: 24px; }
+        .w-7 { width: 28px; } .h-7 { height: 28px; }
+        .w-8 { width: 32px; } .h-8 { height: 32px; }
+        .w-9 { width: 36px; } .h-9 { height: 36px; }
+        .w-10 { width: 40px; } .h-10 { height: 40px; }
+        .w-11 { width: 44px; } .h-11 { height: 44px; }
+        .w-12 { width: 48px; } .h-12 { height: 48px; }
+        .w-16 { width: 64px; } .h-16 { height: 64px; }
+        .w-20 { width: 80px; } .h-14 { height: 56px; } .h-20 { height: 80px; }
+        .h-52 { height: 208px; } .min-h-\[155px\] { min-height: 155px; }
+        .max-h-52 { max-height: 208px; } .max-h-72 { max-height: 288px; }
+        .max-w-\[420px\] { max-width: 420px; } .max-w-\[480px\] { max-width: 480px; }
+        .max-w-xs { max-width: 320px; } .max-w-sm { max-width: 384px; }
+        .p-1 { padding: 4px; } .p-2 { padding: 8px; } .p-2\.5 { padding: 10px; }
+        .p-3 { padding: 12px; } .p-3\.5 { padding: 14px; } .p-4 { padding: 16px; }
+        .p-5 { padding: 20px; } .p-6 { padding: 24px; }
+        .px-2 { padding-left: 8px; padding-right: 8px; }
+        .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+        .px-3 { padding-left: 12px; padding-right: 12px; }
+        .px-3\.5 { padding-left: 14px; padding-right: 14px; }
+        .px-4 { padding-left: 16px; padding-right: 16px; }
+        .px-5 { padding-left: 20px; padding-right: 20px; }
+        .px-6 { padding-left: 24px; padding-right: 24px; }
+        .py-0\.5 { padding-top: 2px; padding-bottom: 2px; }
+        .py-1 { padding-top: 4px; padding-bottom: 4px; }
+        .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
+        .py-2 { padding-top: 8px; padding-bottom: 8px; }
+        .py-2\.5 { padding-top: 10px; padding-bottom: 10px; }
+        .py-3 { padding-top: 12px; padding-bottom: 12px; }
+        .py-3\.5 { padding-top: 14px; padding-bottom: 14px; }
+        .py-4 { padding-top: 16px; padding-bottom: 16px; }
+        .py-5 { padding-top: 20px; padding-bottom: 20px; }
+        .py-6 { padding-top: 24px; padding-bottom: 24px; }
+        .py-9 { padding-top: 36px; padding-bottom: 36px; }
+        .pt-3 { padding-top: 12px; } .pt-6 { padding-top: 24px; }
+        .pb-1 { padding-bottom: 4px; } .pb-2 { padding-bottom: 8px; } .pb-2\.5 { padding-bottom: 10px; }
+        .pb-3 { padding-bottom: 12px; } .pb-4 { padding-bottom: 16px; } .pb-6 { padding-bottom: 24px; }
+        .pl-1\.5 { padding-left: 6px; }
+        .mb-0\.5 { margin-bottom: 2px; } .mb-1 { margin-bottom: 4px; } .mb-1\.5 { margin-bottom: 6px; }
+        .mb-2 { margin-bottom: 8px; } .mb-2\.5 { margin-bottom: 10px; } .mb-3 { margin-bottom: 12px; }
+        .mb-3\.5 { margin-bottom: 14px; } .mb-4 { margin-bottom: 16px; }
+        .mt-0\.5 { margin-top: 2px; } .mt-1 { margin-top: 4px; } .mt-1\.5 { margin-top: 6px; }
+        .mt-2 { margin-top: 8px; } .mt-2\.5 { margin-top: 10px; } .mx-auto { margin-left: auto; margin-right: auto; }
+        .my-1\.5 { margin-top: 6px; margin-bottom: 6px; }
+        .rounded-lg { border-radius: 8px; } .rounded-xl { border-radius: 12px; }
+        .rounded-2xl { border-radius: 16px; } .rounded-3xl { border-radius: 24px; }
+        .rounded-\[28px\] { border-radius: 28px; } .rounded-t-\[28px\] { border-radius: 28px 28px 0 0; }
+        .rounded-full { border-radius: 9999px; }
+        .overflow-hidden { overflow: hidden; } .overflow-x-auto { overflow-x: auto; } .overflow-y-auto { overflow-y: auto; }
+        .relative { position: relative; } .absolute { position: absolute; } .fixed { position: fixed; }
+        .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+        .top-0 { top: 0; } .bottom-0 { bottom: 0; } .left-0 { left: 0; } .right-0 { right: 0; }
+        .top-2\.5 { top: 10px; } .right-2\.5 { right: 10px; } .top-3\.5 { top: 14px; } .right-3\.5 { right: 14px; }
+        .top-4 { top: 16px; } .bottom-2\.5 { bottom: 10px; } .left-1\/2 { left: 50%; }
+        .-translate-x-1\/2 { transform: translateX(-50%); } .translate-y-full { transform: translateY(100%); }
+        .scale-95 { transform: scale(0.95); } .scale-100 { transform: scale(1); }
+        .z-10 { z-index: 10; } .z-40 { z-index: 40; } .z-50 { z-index: 50; } .z-\[70\] { z-index: 70; }
+        .bg-white { background-color: #ffffff; }
+        .bg-slate-50 { background-color: #f8fafc; }
+        .bg-slate-100 { background-color: #f1f5f9; }
+        .bg-emerald-50 { background-color: #ecfdf5; }
+        .bg-emerald-500 { background-color: #10b981; }
+        .bg-emerald-600 { background-color: #059669; }
+        .bg-amber-50 { background-color: #fffbeb; }
+        .bg-rose-500 { background-color: #f43f5e; }
+        .bg-rose-600 { background-color: #e11d48; }
+        .bg-\[\#14171c\] { background-color: #14171c; }
+        .bg-\[\#1d6ff2\] { background-color: #1d6ff2; }
+        .bg-\[\#262b23\] { background-color: #262b23; }
+        .bg-\[\#eaf2ff\] { background-color: #eaf2ff; }
+        .bg-\[\#fff4e5\] { background-color: #fff4e5; }
+        .bg-\[\#e6f6ff\] { background-color: #e6f6ff; }
+        .bg-\[\#eef2ff\] { background-color: #eef2ff; }
+        .bg-\[\#eef4ff\] { background-color: #eef4ff; }
+        .bg-\[\#f0f6ff\] { background-color: #f0f6ff; }
+        .bg-\[\#f4f6fa\] { background-color: #f4f6fa; }
+        .bg-black { background-color: #000000; }
+        .bg-black\/55 { background-color: rgba(0,0,0,0.55); }
+        .bg-black\/65 { background-color: rgba(0,0,0,0.65); }
+        .bg-white\/10 { background-color: rgba(255,255,255,0.1); }
+        .bg-white\/20 { background-color: rgba(255,255,255,0.2); }
+        .bg-white\/50 { background-color: rgba(255,255,255,0.5); }
+        .bg-slate-900\/55 { background-color: rgba(15,23,42,0.55); }
+        .bg-slate-900\/65 { background-color: rgba(15,23,42,0.65); }
+        .bg-gradient-to-r.from-\[\#14171c\].to-\[\#1d6ff2\] { background: linear-gradient(to right, #14171c, #1d6ff2); }
+        .bg-gradient-to-r.from-\[\#2ba8ea\].to-\[\#34b6f3\] { background: linear-gradient(to right, #2ba8ea, #34b6f3); }
+        .bg-gradient-to-br.from-emerald-400.to-\[\#1d6ff2\] { background: linear-gradient(135deg, #34d399, #1d6ff2); }
+        .text-white { color: #ffffff; }
+        .text-slate-200 { color: #e2e8f0; } .text-slate-300 { color: #cbd5e1; }
+        .text-slate-400 { color: #94a3b8; } .text-slate-500 { color: #64748b; }
+        .text-slate-600 { color: #475569; } .text-slate-700 { color: #334155; }
+        .text-slate-800 { color: #1e293b; } .text-slate-900 { color: #0f172a; }
+        .text-sky-200 { color: #bae6fd; } .text-sky-300 { color: #7dd3fc; }
+        .text-amber-200 { color: #fde68a; } .text-amber-300 { color: #fcd34d; } .text-amber-600 { color: #d97706; } .text-amber-700 { color: #b45309; }
+        .text-emerald-600 { color: #059669; } .text-emerald-700 { color: #047857; }
+        .text-rose-600 { color: #e11d48; }
+        .text-\[\#1d6ff2\] { color: #1d6ff2; }
+        .text-\[\#14171c\] { color: #14171c; }
+        .text-\[\#c8d0d8\] { color: #c8d0d8; }
+        .text-\[\#f59e0b\] { color: #f59e0b; }
+        .text-\[\#0ea5e9\] { color: #0ea5e9; }
+        .text-\[\#f3f4f6\] { color: #f3f4f6; }
+        .text-\[9px\] { font-size: 9px; } .text-\[10px\] { font-size: 10px; } .text-\[11px\] { font-size: 11px; }
+        .text-xs { font-size: 12px; } .text-sm { font-size: 14px; } .text-\[15px\] { font-size: 15px; }
+        .text-base { font-size: 16px; } .text-\[17px\] { font-size: 17px; } .text-lg { font-size: 18px; }
+        .text-xl { font-size: 20px; } .text-2xl { font-size: 24px; } .text-3xl { font-size: 30px; }
+        .font-medium { font-weight: 500; } .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; } .font-extrabold { font-weight: 800; }
+        .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+        .text-center { text-align: center; } .text-left { text-align: left; }
+        .uppercase { text-transform: uppercase; } .whitespace-nowrap { white-space: nowrap; } .break-all { word-break: break-all; }
+        .border { border: 1px solid #e2e8f0; }
+        .border-2 { border-width: 2px; border-style: solid; border-color: #e2e8f0; }
+        .border-t { border-top: 1px solid #f1f5f9; }
+        .border-b { border-bottom: 1px solid #f1f5f9; }
+        .border-r { border-right: 1px solid #f1f5f9; }
+        .border-slate-100 { border-color: #f1f5f9; }
+        .border-slate-200 { border-color: #e2e8f0; }
+        .border-slate-800 { border-color: #1e293b; }
+        .border-\[\#93c5fd\] { border-color: #93c5fd; }
+        .border-white\/10 { border-color: rgba(255,255,255,0.1); }
+        .border-white\/15 { border-color: rgba(255,255,255,0.15); }
+        .border-white\/20 { border-color: rgba(255,255,255,0.2); }
+        .border-transparent { border-color: transparent; }
+        .divide-y > * + * { border-top: 1px solid #f1f5f9; }
+        .shadow { box-shadow: 0 2px 8px rgba(15,23,42,0.1); }
+        .shadow-sm { box-shadow: 0 1px 3px rgba(15,23,42,0.08); }
+        .shadow-lg { box-shadow: 0 10px 25px rgba(15,23,42,0.15); }
+        .shadow-2xl { box-shadow: 0 20px 50px rgba(15,23,42,0.25); }
+        .card-shadow { box-shadow: 0 2px 14px rgba(20, 23, 28, 0.06); }
+        .pill-shadow { box-shadow: 0 2px 8px rgba(20, 23, 28, 0.06); }
+        .cursor-pointer { cursor: pointer; }
+        .pointer-events-none { pointer-events: none; }
+        .opacity-0 { opacity: 0; } .opacity-100 { opacity: 1; }
+        .outline-none { outline: none; }
+        button { border: none; background: transparent; font-family: inherit; color: inherit; }
+        input, textarea { font-family: inherit; border: none; background: transparent; color: inherit; }
+        .mercedes-wordmark { font-family: 'Cinzel', Georgia, serif; letter-spacing: 0.2em; }
         .mercedes-hero { background: radial-gradient(circle at 50% 15%, #2d3440 0%, #14171c 62%, #0b0d10 100%); }
-        .mercedes-wordmark { font-family: 'Cinzel', serif; letter-spacing: 0.14em; }
-        .card-shadow, .car-shadow { box-shadow: 0 2px 14px rgba(20, 23, 28, 0.06); }
-        .bank-card-active { border-color: #1d6ff2 !important; background-color: #f0f6ff !important; }
-        .chip-active { background-color: #1d6ff2 !important; color: #ffffff !important; border-color: #1d6ff2 !important; }
-        .adm-tab-active { background-color: #14171c !important; color: #ffffff !important; }
-        .bank-option.selected { border-color: #1d6ff2 !important; background-color: rgba(255,255,255,0.08) !important; }
-        .bank-radio-ring {
-            width: 18px; height: 18px; border-radius: 9999px;
-            border: 2px solid #64748b; display: inline-flex;
-            align-items: center; justify-content: center;
-        }
-        .bank-option.selected .bank-radio-ring { border-color: #1d6ff2; }
-        .bank-radio-dot { width: 9px; height: 9px; border-radius: 9999px; background: transparent; }
-        .bank-option.selected .bank-radio-dot { background: #1d6ff2; }
-        #bottomNav { background: #ffffff; border-top: 1px solid #f1f5f9; }
+        .mercedes-accent-hero { background: linear-gradient(135deg, #14171c 0%, #1d2633 58%, #1d6ff2 140%); }
+        .carousel-track { transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        .modal-backdrop, .sheet-backdrop { transition: opacity 0.22s ease; }
+        .modal-panel { transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease; }
+        .sheet-panel { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+        .bank-card-active { border-color: #1d6ff2 !important; background-color: #f0f6ff !important; box-shadow: 0 4px 14px rgba(29, 111, 242, 0.12); }
+        .chip-active { background-color: #1d6ff2 !important; color: #ffffff !important; border-color: #1d6ff2 !important; box-shadow: 0 3px 10px rgba(29, 111, 242, 0.25); }
+        .bank-radio-ring { width: 20px; height: 20px; border-radius: 9999px; border: 2px solid #9ca3af; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .bank-option.selected .bank-radio-ring { border-color: #86efac; }
+        .bank-radio-dot { width: 10px; height: 10px; border-radius: 9999px; background-color: #86efac; transform: scale(0); transition: transform 0.2s ease; }
+        .bank-option.selected .bank-radio-dot { transform: scale(1); }
+        .adm-tab-active { background-color: #1d6ff2 !important; color: #ffffff !important; border-color: #1d6ff2 !important; }
+        #bottomNav { background: #ffffff; border-top: 1px solid #f1f5f9; box-shadow: 0 -2px 12px rgba(15,23,42,0.05); }
+        @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+        .animate-pop { animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     </style>
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
-    <svg class="hidden">
+
+    <!-- Reusable Inline SVG Star Symbol -->
+    <svg class="hidden" aria-hidden="true">
         <symbol id="mb-star" viewBox="0 0 200 200">
             <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="8"/>
             <polygon points="100,16 100,100 88,93" fill="currentColor"/>
@@ -62,392 +227,586 @@
         </symbol>
     </svg>
 
+    <!-- Main Mobile-First Container -->
     <main class="w-full max-w-[480px] mx-auto px-3.5 pt-3.5 pb-24 flex-1 flex flex-col gap-3.5">
 
-        <!-- HOME -->
+        <!-- ========================================================= -->
+        <!-- 1. HOME PAGE (page-home)                                  -->
+        <!-- ========================================================= -->
         <section id="page-home" class="page-view flex flex-col gap-3.5">
-            <div class="relative w-full h-52 sm:h-56 rounded-2xl overflow-hidden card-shadow bg-[#14171c] border border-slate-800">
-                <div id="carouselTrack" class="flex h-full transition-transform duration-500 ease-out">
-                    <div class="mercedes-hero min-w-full flex flex-col items-center justify-center p-6 text-center h-full">
-                        <svg class="w-16 h-16 text-[#c8d0d8] mb-1.5" viewBox="0 0 200 200"><use href="#mb-star"/></svg>
-                        <span id="heroBrand" class="mercedes-wordmark text-xs font-bold text-white tracking-widest">MERCEDES-BENZ</span>
-                        <span class="text-[10px] text-sky-300 mt-0.5">Precision Earning Fleet</span>
+            <!-- Hero Carousel -->
+            <div class="relative w-full h-52 sm:h-56 rounded-2xl overflow-hidden card-shadow bg-[#14171c] select-none border border-slate-800">
+                <div id="carouselTrack" class="carousel-track flex h-full w-full">
+                    <div class="w-full h-full flex-shrink-0 grid grid-cols-12 gap-[2px] bg-black">
+                        <div class="col-span-3 relative overflow-hidden bg-gradient-to-b from-slate-800 to-slate-950 flex flex-col items-center justify-center p-1">
+                            <svg class="w-12 h-12 text-[#c8d0d8] opacity-85" viewBox="0 0 200 200"><use href="#mb-star"/></svg>
+                            <span class="text-[9px] tracking-widest text-slate-300 mt-1 font-semibold">G-CLASS</span>
+                        </div>
+                        <div class="col-span-6 relative overflow-hidden mercedes-hero flex flex-col items-center justify-center p-3 text-center">
+                            <svg class="w-16 h-16 text-[#c8d0d8] drop-shadow mb-1.5" viewBox="0 0 200 200"><use href="#mb-star"/></svg>
+                            <span id="heroBrand" class="mercedes-wordmark text-xs font-bold text-white">MERCEDES-BENZ</span>
+                            <span class="text-[10px] text-sky-300 mt-0.5 font-medium">Precision Earning Fleet</span>
+                        </div>
+                        <div class="col-span-3 relative overflow-hidden bg-gradient-to-b from-slate-900 to-blue-950 flex flex-col items-center justify-center p-1">
+                            <svg class="w-12 h-12 text-sky-300 opacity-85" viewBox="0 0 200 200"><use href="#mb-star"/></svg>
+                            <span class="text-[9px] tracking-widest text-sky-200 mt-1 font-semibold">S-CLASS</span>
+                        </div>
                     </div>
-                    <div class="mercedes-hero min-w-full flex flex-col items-center justify-center p-6 text-center h-full">
-                        <svg class="w-14 h-14 text-[#c8d0d8] mb-1.5" viewBox="0 0 200 200"><use href="#mb-star"/></svg>
-                        <span class="mercedes-wordmark text-xs font-bold text-white">DAILY RETURNS</span>
-                        <span class="text-[10px] text-sky-300 mt-0.5">Automated Fleet Payouts</span>
+                    <div class="w-full h-full flex-shrink-0 mercedes-accent-hero flex flex-col items-center justify-center px-6 text-center text-white">
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-sky-200 font-semibold mb-1">Daily Settlement</span>
+                        <h2 class="text-2xl font-extrabold tracking-tight">00:00 Ethiopia Time</h2>
+                        <p class="text-xs text-slate-200/85 mt-1">Automated daily income credited straight to your balance.</p>
                     </div>
-                    <div class="mercedes-hero min-w-full flex flex-col items-center justify-center p-6 text-center h-full">
-                        <svg class="w-14 h-14 text-[#c8d0d8] mb-1.5" viewBox="0 0 200 200"><use href="#mb-star"/></svg>
-                        <span class="mercedes-wordmark text-xs font-bold text-white">REFERRAL PROGRAM</span>
-                        <span class="text-[10px] text-sky-300 mt-0.5">Earn Multi-Level Commissions</span>
+                    <div class="w-full h-full flex-shrink-0 bg-gradient-to-br from-[#14171c] via-[#2b1218] to-[#0f172a] flex flex-col items-center justify-center px-6 text-center text-white">
+                        <span class="px-3 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-semibold mb-1.5">Limited-Time Event</span>
+                        <h2 class="text-2xl font-extrabold text-amber-300">Live Investment Plans</h2>
+                        <p class="text-xs text-slate-200/85 mt-1">High-yield allocations loaded directly from the server.</p>
                     </div>
-                    <div class="mercedes-hero min-w-full flex flex-col items-center justify-center p-6 text-center h-full">
-                        <svg class="w-14 h-14 text-[#c8d0d8] mb-1.5" viewBox="0 0 200 200"><use href="#mb-star"/></svg>
-                        <span class="mercedes-wordmark text-xs font-bold text-white">FAST WITHDRAWALS</span>
-                        <span class="text-[10px] text-sky-300 mt-0.5">TeleBirr · CBE Birr · CBE Bank</span>
+                    <div class="w-full h-full flex-shrink-0 bg-gradient-to-br from-[#0b132b] via-[#1c2541] to-[#1d6ff2] flex flex-col items-center justify-center px-6 text-center text-white">
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-cyan-200 font-semibold mb-1">Instant Local Rails</span>
+                        <h2 class="text-2xl font-extrabold">Telebirr &amp; CBE</h2>
+                        <p class="text-xs text-slate-100/85 mt-1">Fast 3-step manual deposit &amp; withdrawal processing.</p>
                     </div>
-                    <div class="mercedes-hero min-w-full flex flex-col items-center justify-center p-6 text-center h-full">
-                        <svg class="w-14 h-14 text-[#c8d0d8] mb-1.5" viewBox="0 0 200 200"><use href="#mb-star"/></svg>
-                        <span class="mercedes-wordmark text-xs font-bold text-white">24/7 SUPPORT</span>
-                        <span class="text-[10px] text-sky-300 mt-0.5">Official Telegram Desk</span>
+                    <div class="w-full h-full flex-shrink-0 bg-gradient-to-br from-[#14171c] via-[#1e3a5f] to-[#0f766e] flex flex-col items-center justify-center px-6 text-center text-white">
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-emerald-200 font-semibold mb-1">3-Level Team</span>
+                        <h2 class="text-2xl font-extrabold">Up to 30% Commission</h2>
+                        <p class="text-xs text-emerald-100/85 mt-1">Lv1 25% · Lv2 3% · Lv3 2% referral rewards.</p>
                     </div>
                 </div>
-                <div id="carouselDots" class="absolute bottom-2.5 left-0 right-0 flex items-center justify-center gap-1.5">
-                    <span data-slide="0" class="dot w-2.5 h-2.5 rounded-full bg-white shadow cursor-pointer"></span>
-                    <span data-slide="1" class="dot w-2 h-2 rounded-full bg-white/50 cursor-pointer"></span>
-                    <span data-slide="2" class="dot w-2 h-2 rounded-full bg-white/50 cursor-pointer"></span>
-                    <span data-slide="3" class="dot w-2 h-2 rounded-full bg-white/50 cursor-pointer"></span>
-                    <span data-slide="4" class="dot w-2 h-2 rounded-full bg-white/50 cursor-pointer"></span>
+
+                <button id="reopenNoticeBtn" type="button" class="absolute top-2.5 right-2.5 z-10 px-2.5 py-1 rounded-full bg-black/55 hover:bg-black/75 text-white text-[10px] font-semibold backdrop-blur border border-white/15 cursor-pointer">Notice</button>
+
+                <div id="carouselDots" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
+                    <button type="button" aria-label="Slide 1" data-slide="0" class="dot w-2.5 h-2.5 rounded-full bg-white shadow cursor-pointer"></button>
+                    <button type="button" aria-label="Slide 2" data-slide="1" class="dot w-2 h-2 rounded-full bg-white/50 cursor-pointer"></button>
+                    <button type="button" aria-label="Slide 3" data-slide="2" class="dot w-2 h-2 rounded-full bg-white/50 cursor-pointer"></button>
+                    <button type="button" aria-label="Slide 4" data-slide="3" class="dot w-2 h-2 rounded-full bg-white/50 cursor-pointer"></button>
+                    <button type="button" aria-label="Slide 5" data-slide="4" class="dot w-2 h-2 rounded-full bg-white/50 cursor-pointer"></button>
                 </div>
             </div>
 
-            <!-- Countdown -->
-            <div class="bg-white rounded-2xl card-shadow px-4 py-3 flex items-center justify-between">
-                <div>
-                    <div class="text-xs font-bold text-slate-800">Daily Reset (EAT)</div>
-                    <div class="text-[10px] text-slate-400">Next payout cycle countdown</div>
-                </div>
-                <div class="flex items-center gap-1 font-mono text-xs font-bold text-white">
-                    <span id="cd-h1" class="w-6 h-7 rounded-md bg-[#14171c] flex items-center justify-center">0</span>
-                    <span id="cd-h2" class="w-6 h-7 rounded-md bg-[#14171c] flex items-center justify-center">0</span>
-                    <span class="text-slate-500">:</span>
-                    <span id="cd-m1" class="w-6 h-7 rounded-md bg-[#14171c] flex items-center justify-center">0</span>
-                    <span id="cd-m2" class="w-6 h-7 rounded-md bg-[#14171c] flex items-center justify-center">0</span>
-                    <span class="text-slate-500">:</span>
-                    <span id="cd-s1" class="w-6 h-7 rounded-md bg-[#14171c] flex items-center justify-center">0</span>
-                    <span id="cd-s2" class="w-6 h-7 rounded-md bg-[#14171c] flex items-center justify-center">0</span>
-                </div>
-            </div>
-
-            <!-- Quick Actions -->
+            <!-- 4-Column Quick Actions Card -->
             <div class="bg-white rounded-2xl card-shadow py-4 px-2 grid grid-cols-4 gap-1">
-                <button type="button" data-qa="recharge" class="qa-btn flex flex-col items-center justify-center gap-2 py-1 cursor-pointer">
-                    <div class="w-12 h-12 rounded-2xl bg-[#eaf2ff] flex items-center justify-center text-[#1d6ff2]"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12l4 6-10 12L2 9l4-6z"/></svg></div>
+                <button type="button" data-qa="recharge" class="qa-btn flex flex-col items-center justify-center gap-2 py-1 cursor-pointer active:scale-95 transition-transform">
+                    <div class="w-12 h-12 rounded-2xl bg-[#eaf2ff] flex items-center justify-center text-[#1d6ff2]">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12l4 6-10 12L2 9l4-6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2 9h20M12 21L8.5 9 10 3m2 18l3.5-12L14 3"/></svg>
+                    </div>
                     <span class="text-xs font-medium text-slate-700">Recharge</span>
                 </button>
-                <button type="button" data-qa="withdraw" class="qa-btn flex flex-col items-center justify-center gap-2 py-1 cursor-pointer">
-                    <div class="w-12 h-12 rounded-2xl bg-[#fff4e5] flex items-center justify-center text-[#f59e0b]"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg></div>
+                <button type="button" data-qa="withdraw" class="qa-btn flex flex-col items-center justify-center gap-2 py-1 cursor-pointer active:scale-95 transition-transform">
+                    <div class="w-12 h-12 rounded-2xl bg-[#fff4e5] flex items-center justify-center text-[#f59e0b]">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zm0 8.5L4.5 6.75 2 8l10 5 10-5-2.5-1.25L12 10.5zm0 4L4.5 10.75 2 12l10 5 10-5-2.5-1.25L12 14.5zm0 4L4.5 14.75 2 16l10 5 10-5-2.5-1.25L12 18.5z"/></svg>
+                    </div>
                     <span class="text-xs font-medium text-slate-700">Withdraw</span>
                 </button>
-                <button type="button" data-qa="support" class="qa-btn flex flex-col items-center justify-center gap-2 py-1 cursor-pointer">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-600"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg></div>
-                    <span class="text-xs font-medium text-slate-700">Support</span>
+                <button type="button" data-qa="channel" class="qa-btn flex flex-col items-center justify-center gap-2 py-1 cursor-pointer active:scale-95 transition-transform">
+                    <div class="w-12 h-12 rounded-2xl bg-[#e6f6ff] flex items-center justify-center text-[#0ea5e9]">
+                        <svg class="w-6 h-6 -ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M21.426 2.594a1.003 1.003 0 00-1.01-.154L2.63 9.776a1 1 0 00.068 1.872l5.266 1.755 1.987 5.961a1 1 0 001.703.332l2.977-3.133 4.864 3.575a1 1 0 001.564-.596l3-16a1 1 0 00-.633-1.048z"/></svg>
+                    </div>
+                    <span class="text-xs font-medium text-slate-700">Channel</span>
                 </button>
-                <button type="button" id="reopenNoticeBtn" class="flex flex-col items-center justify-center gap-2 py-1 cursor-pointer">
-                    <div class="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-700"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg></div>
-                    <span class="text-xs font-medium text-slate-700">Notice</span>
+                <button type="button" data-qa="service" class="qa-btn flex flex-col items-center justify-center gap-2 py-1 cursor-pointer active:scale-95 transition-transform">
+                    <div class="w-12 h-12 rounded-2xl bg-[#eef2ff] flex items-center justify-center text-[#14171c]">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 13v-1a8 8 0 0116 0v1"/><rect x="2.5" y="12" width="3.5" height="6" rx="1.5"/><rect x="18" y="12" width="3.5" height="6" rx="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 18a3 3 0 01-3 3H13"/></svg>
+                    </div>
+                    <span class="text-xs font-medium text-slate-700">Service</span>
                 </button>
             </div>
 
-            <!-- Products List -->
-            <div id="homeProductsList" class="flex flex-col gap-3"></div>
+            <!-- Live Server Product Cards -->
+            <div id="homeProductsList" class="flex flex-col gap-3.5">
+                <div class="bg-white rounded-2xl card-shadow p-6 text-center text-xs text-slate-400">Loading products from server...</div>
+            </div>
         </section>
 
-        <!-- PRODUCTS (PURCHASED) -->
+        <!-- ========================================================= -->
+        <!-- 2. PRODUCTS PAGE (page-products)                          -->
+        <!-- ========================================================= -->
         <section id="page-products" class="page-view hidden flex-col gap-3.5">
-            <div class="mercedes-hero rounded-2xl p-5 text-white card-shadow grid grid-cols-2 gap-3 text-center">
-                <div>
-                    <div class="text-[11px] text-slate-300">Active Orders</div>
-                    <div id="productsTodayIncome" class="text-xl font-extrabold mt-1">0</div>
+            <header class="mercedes-hero rounded-2xl py-4 px-5 text-white text-center shadow border border-slate-800">
+                <h1 class="text-lg font-bold tracking-wide">Products</h1>
+            </header>
+
+            <div class="bg-white rounded-2xl card-shadow border-2 border-[#93c5fd]/70 p-5 text-center">
+                <h2 class="text-lg font-extrabold text-[#1d6ff2]">Earnings Countdown</h2>
+                <p class="text-xs text-slate-500 mt-0.5 mb-4">Daily settlement at 00:00 (Ethiopia time)</p>
+
+                <div class="flex items-center justify-center gap-2 mb-4 font-mono">
+                    <div class="flex gap-1"><span id="cd-h1" class="w-8 h-10 rounded-lg bg-[#14171c] text-white text-xl font-extrabold flex items-center justify-center">0</span><span id="cd-h2" class="w-8 h-10 rounded-lg bg-[#14171c] text-white text-xl font-extrabold flex items-center justify-center">0</span></div>
+                    <span class="text-xl font-bold text-[#1d6ff2]">:</span>
+                    <div class="flex gap-1"><span id="cd-m1" class="w-8 h-10 rounded-lg bg-[#14171c] text-white text-xl font-extrabold flex items-center justify-center">0</span><span id="cd-m2" class="w-8 h-10 rounded-lg bg-[#14171c] text-white text-xl font-extrabold flex items-center justify-center">0</span></div>
+                    <span class="text-xl font-bold text-[#1d6ff2]">:</span>
+                    <div class="flex gap-1"><span id="cd-s1" class="w-8 h-10 rounded-lg bg-[#14171c] text-white text-xl font-extrabold flex items-center justify-center">0</span><span id="cd-s2" class="w-8 h-10 rounded-lg bg-[#14171c] text-white text-xl font-extrabold flex items-center justify-center">0</span></div>
                 </div>
-                <div>
-                    <div class="text-[11px] text-slate-300">Total Income</div>
-                    <div id="productsTotalIncome" class="text-xl font-extrabold mt-1">ETB 0.00</div>
+
+                <div class="bg-[#f0f6ff] rounded-2xl py-3.5 px-2 grid grid-cols-2">
+                    <div class="border-r border-blue-200/70">
+                        <div class="text-xs text-slate-500 mb-1">Active Orders</div>
+                        <div id="productsTodayIncome" class="text-lg font-extrabold text-[#1d6ff2]">0</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-500 mb-1">Total Earned</div>
+                        <div id="productsTotalIncome" class="text-lg font-extrabold text-[#1d6ff2]">ETB 0.00</div>
+                    </div>
                 </div>
             </div>
+
             <div id="purchasedProductsList" class="flex flex-col gap-3"></div>
         </section>
 
-        <!-- TEAM -->
+        <!-- ========================================================= -->
+        <!-- 3. TEAM PAGE (page-team)                                  -->
+        <!-- ========================================================= -->
         <section id="page-team" class="page-view hidden flex-col gap-3.5">
-            <div class="mercedes-hero rounded-2xl p-5 text-white card-shadow flex justify-between items-center">
-                <div>
-                    <div class="text-[11px] text-slate-300">Total Team</div>
-                    <div id="teamTotalCount" class="text-2xl font-extrabold">0</div>
-                </div>
-                <div class="text-right">
-                    <div class="text-[11px] text-slate-300">Total Commission</div>
-                    <div id="teamTotalComm" class="text-lg font-extrabold text-sky-300">ETB 0.00</div>
-                </div>
+            <div class="mercedes-hero w-full rounded-2xl py-9 px-6 flex flex-col items-center justify-center border border-slate-800 shadow-lg">
+                <svg class="w-20 h-20 text-[#c8d0d8]" viewBox="0 0 200 200"><use href="#mb-star"/></svg>
+                <span class="mercedes-wordmark text-sm font-semibold text-slate-200 mt-2.5">MERCEDES-BENZ</span>
             </div>
-            <div class="grid grid-cols-3 gap-2">
-                <button type="button" data-team-lv="1" data-rate="25%" class="team-tab py-3 rounded-xl text-sm font-semibold bg-[#14171c] text-white cursor-pointer">Lv1</button>
-                <button type="button" data-team-lv="2" data-rate="3%" class="team-tab py-3 rounded-xl text-sm font-semibold bg-[#f4f6fa] text-slate-600 cursor-pointer">Lv2</button>
-                <button type="button" data-team-lv="3" data-rate="2%" class="team-tab py-3 rounded-xl text-sm font-semibold bg-[#f4f6fa] text-slate-600 cursor-pointer">Lv3</button>
-            </div>
-            <div class="bg-white rounded-2xl card-shadow p-4 flex flex-col gap-3">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-2">
-                        <span id="teamBadge" class="px-2.5 py-1 rounded-full bg-[#eaf2ff] text-[#1d6ff2] text-xs font-bold">Lv1</span>
-                        <span id="teamLevelTitle" class="text-sm font-bold text-slate-800">Level 1</span>
-                    </div>
-                    <span id="teamRate" class="text-sm font-extrabold text-emerald-600">25%</span>
-                </div>
-                <div class="grid grid-cols-3 gap-2 text-center text-xs">
-                    <div class="bg-slate-50 rounded-xl p-2.5"><div class="text-slate-400">Members</div><div id="teamMembersVal" class="font-bold text-slate-800 mt-0.5">0</div></div>
-                    <div class="bg-slate-50 rounded-xl p-2.5"><div class="text-slate-400">Deposited</div><div id="teamDepositedVal" class="font-bold text-slate-800 mt-0.5">0</div></div>
-                    <div class="bg-slate-50 rounded-xl p-2.5"><div class="text-slate-400">Earned</div><div id="teamEarnedVal" class="font-bold text-slate-800 mt-0.5">ETB 0.00</div></div>
-                </div>
-            </div>
-            <div id="teamUsersList" class="flex flex-col gap-2"></div>
-        </section>
 
-        <!-- SHARE -->
-        <section id="page-share" class="page-view hidden flex-col gap-3.5">
-            <div class="mercedes-hero rounded-2xl p-5 text-white card-shadow text-center">
-                <svg class="w-12 h-12 text-[#c8d0d8] mx-auto mb-2" viewBox="0 0 200 200"><use href="#mb-star"/></svg>
-                <div class="text-xs text-slate-300">Your Referral Code</div>
-                <div id="shareCodeText" class="text-2xl font-extrabold tracking-widest mt-1">——</div>
-            </div>
-            <div class="bg-white rounded-2xl card-shadow p-4 flex flex-col gap-3">
-                <div class="text-xs font-bold text-slate-700">Invitation Link</div>
-                <div id="shareUrlText" class="p-3 rounded-xl bg-slate-50 text-xs text-slate-600 break-all">—</div>
-                <button type="button" id="copyShareUrlBtn" class="w-full py-3 rounded-xl bg-[#1d6ff2] text-white text-sm font-bold cursor-pointer">Copy Link</button>
-                <div class="grid grid-cols-2 gap-2">
-                    <button type="button" id="shareTelegramBtn" class="py-2.5 rounded-xl bg-[#14171c] text-white text-xs font-bold cursor-pointer">Telegram</button>
-                    <button type="button" id="shareWhatsappBtn" class="py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold cursor-pointer">WhatsApp</button>
+            <div class="bg-white rounded-2xl card-shadow py-4 px-2 grid grid-cols-2 items-center">
+                <div class="flex flex-col items-center border-r border-slate-100">
+                    <span class="text-xs font-medium text-slate-500 mb-1">Team Count</span>
+                    <span id="teamTotalCount" class="text-2xl font-bold text-[#1d6ff2]">0</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="text-xs font-medium text-slate-500 mb-1">Total commission</span>
+                    <span id="teamTotalComm" class="text-2xl font-bold text-[#1d6ff2]">ETB 0.00</span>
                 </div>
             </div>
-        </section>
 
-        <!-- ACCOUNT -->
-        <section id="page-account" class="page-view hidden flex-col gap-3.5">
-            <div class="mercedes-hero rounded-2xl p-5 text-white card-shadow">
-                <div class="flex items-center justify-between mb-4">
-                    <div>
-                        <div id="accountUserId" class="text-base font-bold">—</div>
-                        <span id="accountBadge" class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-white/15 text-[10px] font-bold">MEMBER</span>
-                    </div>
-                    <svg class="w-10 h-10 text-[#c8d0d8]" viewBox="0 0 200 200"><use href="#mb-star"/></svg>
+            <div class="bg-white rounded-2xl card-shadow p-5">
+                <div class="flex items-center gap-3 mb-4">
+                    <span id="teamBadge" class="px-3 py-1 rounded-full bg-[#14171c] text-white text-xs font-semibold">Lv1</span>
+                    <h2 id="teamLevelTitle" class="text-lg font-bold text-slate-800">Level 1</h2>
                 </div>
                 <div class="grid grid-cols-2 gap-3 text-center">
-                    <div class="bg-white/10 rounded-xl p-3">
-                        <div class="text-[11px] text-slate-300">Balance (ETB)</div>
-                        <div id="accountBalanceVal" class="text-lg font-extrabold mt-0.5">0.00</div>
-                    </div>
-                    <div class="bg-white/10 rounded-xl p-3">
-                        <div class="text-[11px] text-slate-300">Total Earned (ETB)</div>
-                        <div id="accountIncomeVal" class="text-lg font-extrabold mt-0.5">0.00</div>
-                    </div>
+                    <div class="bg-[#f4f6fa] rounded-xl py-4 px-3"><div id="teamMembersVal" class="text-xl font-bold text-[#1d6ff2]">0</div><div class="text-xs text-slate-500 mt-0.5">Members</div></div>
+                    <div class="bg-[#f4f6fa] rounded-xl py-4 px-3"><div id="teamRate" class="text-xl font-bold text-[#1d6ff2]">25%</div><div class="text-xs text-slate-500 mt-0.5">Rate</div></div>
+                    <div class="bg-[#f4f6fa] rounded-xl py-4 px-3"><div id="teamDepositedVal" class="text-xl font-bold text-[#1d6ff2]">0</div><div class="text-xs text-slate-500 mt-0.5">Deposited</div></div>
+                    <div class="bg-[#f4f6fa] rounded-xl py-4 px-3"><div id="teamEarnedVal" class="text-xl font-bold text-[#1d6ff2]">ETB 0.00</div><div class="text-xs text-slate-500 mt-0.5">Earned</div></div>
                 </div>
             </div>
-            <div class="bg-white rounded-2xl card-shadow divide-y divide-slate-100 overflow-hidden">
-                <button type="button" data-acc="bankCard" class="acc-item w-full px-4 py-3.5 flex items-center justify-between text-sm font-medium text-slate-700 cursor-pointer"><span>Bind Bank Card</span><span class="text-slate-400">›</span></button>
-                <button type="button" data-acc="ledger" class="acc-item w-full px-4 py-3.5 flex items-center justify-between text-sm font-medium text-slate-700 cursor-pointer"><span>Balance Detail</span><span class="text-slate-400">›</span></button>
-                <button type="button" data-acc="giftCode" class="acc-item w-full px-4 py-3.5 flex items-center justify-between text-sm font-medium text-slate-700 cursor-pointer"><span>Gift Code</span><span class="text-slate-400">›</span></button>
-                <button type="button" data-acc="messages" class="acc-item w-full px-4 py-3.5 flex items-center justify-between text-sm font-medium text-slate-700 cursor-pointer">
-                    <span>Notifications</span>
-                    <span class="flex items-center gap-2"><span id="notifBadge" class="hidden px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-bold">0</span><span class="text-slate-400">›</span></span>
-                </button>
-                <button type="button" data-acc="register" class="acc-item w-full px-4 py-3.5 flex items-center justify-between text-sm font-medium text-slate-700 cursor-pointer"><span>Profile Settings</span><span class="text-slate-400">›</span></button>
-                <button type="button" data-acc="about" class="acc-item w-full px-4 py-3.5 flex items-center justify-between text-sm font-medium text-slate-700 cursor-pointer"><span>Customer Support</span><span class="text-slate-400">›</span></button>
-                <button type="button" id="accAdminBtn" data-acc="admin" class="acc-item hidden w-full px-4 py-3.5 flex items-center justify-between text-sm font-bold text-[#1d6ff2] cursor-pointer"><span>Admin Console</span><span>›</span></button>
+
+            <div class="bg-white rounded-2xl card-shadow p-2.5 grid grid-cols-3 gap-2">
+                <button type="button" data-team-lv="1" data-rate="25%" class="team-tab py-3 rounded-xl text-sm font-semibold bg-[#14171c] text-white cursor-pointer">Level 1</button>
+                <button type="button" data-team-lv="2" data-rate="3%" class="team-tab py-3 rounded-xl text-sm font-semibold bg-[#f4f6fa] text-slate-600 cursor-pointer">Level 2</button>
+                <button type="button" data-team-lv="3" data-rate="2%" class="team-tab py-3 rounded-xl text-sm font-semibold bg-[#f4f6fa] text-slate-600 cursor-pointer">Level 3</button>
             </div>
-            <button type="button" id="logoutBtn" class="w-full py-3 rounded-2xl bg-white card-shadow text-rose-600 text-sm font-bold cursor-pointer">Close App</button>
+
+            <div id="teamUsersList" class="flex flex-col gap-2.5"></div>
         </section>
 
-        <!-- DEPOSIT (3-STEP) -->
+        <!-- ========================================================= -->
+        <!-- 4. SHARE PAGE (page-share)                                -->
+        <!-- ========================================================= -->
+        <section id="page-share" class="page-view hidden flex-col gap-3.5">
+            <div class="mercedes-hero w-full rounded-2xl py-9 px-6 flex flex-col items-center justify-center border border-slate-800 shadow-lg">
+                <svg class="w-20 h-20 text-[#c8d0d8]" viewBox="0 0 200 200"><use href="#mb-star"/></svg>
+                <span class="mercedes-wordmark text-sm font-semibold text-slate-200 mt-2.5">MERCEDES-BENZ</span>
+            </div>
+
+            <div class="bg-white rounded-2xl card-shadow p-5 flex flex-col gap-4">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                    <span class="text-sm font-bold text-[#1d6ff2]">Referral Code</span>
+                    <span id="shareCodeText" class="text-xs font-extrabold text-slate-800 font-mono">——</span>
+                </div>
+                <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                    <div class="min-w-0 text-xs">
+                        <div class="font-bold text-[#1d6ff2] mb-0.5">Share URL:</div>
+                        <div id="shareUrlText" class="text-slate-600 break-all">—</div>
+                    </div>
+                    <button id="copyShareUrlBtn" type="button" class="px-4 py-2 rounded-xl bg-[#1d6ff2] text-white text-xs font-bold flex-shrink-0 cursor-pointer">Copy</button>
+                </div>
+                <div>
+                    <div class="text-sm font-bold text-[#1d6ff2] mb-3">Reward Description</div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button id="shareWhatsappBtn" type="button" class="py-3 rounded-full bg-[#1d6ff2] text-white text-xs font-bold cursor-pointer">WhatsApp</button>
+                        <button id="shareTelegramBtn" type="button" class="py-3 rounded-full bg-[#14171c] text-white text-xs font-bold cursor-pointer">Telegram</button>
+                    </div>
+                </div>
+                <div class="bg-[#f4f6fa] rounded-xl p-4 text-xs text-slate-700 leading-relaxed">
+                    <div class="font-bold mb-1">Three-level team commission:</div>
+                    <div>Level 1: 25% · Level 2: 3% · Level 3: 2%</div>
+                    <p class="mt-2 font-semibold text-slate-600">Share your unique link from the server and earn referral rewards when your team deposits.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 5. ACCOUNT PAGE (page-account)                            -->
+        <!-- ========================================================= -->
+        <section id="page-account" class="page-view hidden flex-col gap-3.5">
+            <div class="mercedes-accent-hero relative w-full rounded-2xl px-4 pt-6 pb-4 flex flex-col justify-between overflow-hidden border border-slate-800">
+                <div class="flex flex-col items-center pb-4">
+                    <svg class="w-20 h-14 text-[#c8d0d8] drop-shadow" viewBox="0 0 200 200"><use href="#mb-star"/></svg>
+                    <span class="mercedes-wordmark text-xs text-slate-200 font-bold mt-1">MERCEDES-BENZ</span>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-[#14171c] border border-white/20 flex items-center justify-center">
+                            <svg class="w-7 h-7 text-[#c8d0d8]" viewBox="0 0 200 200"><use href="#mb-star"/></svg>
+                        </div>
+                        <span id="accountUserId" class="text-lg font-bold text-white tracking-wide">—</span>
+                    </div>
+                    <span id="accountBadge" class="px-4 py-1.5 rounded-full bg-[#1d6ff2] text-white text-xs font-bold shadow">VIP</span>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl card-shadow py-5 px-2 grid grid-cols-2 text-center">
+                <div class="border-r border-slate-100">
+                    <div class="text-xs text-slate-500 mb-1">Balance</div>
+                    <div id="accountBalanceVal" class="text-2xl font-bold text-[#1d6ff2]">0.00</div>
+                    <div class="text-xs font-bold text-[#1d6ff2] mt-0.5">ETB</div>
+                </div>
+                <div>
+                    <div class="text-xs text-slate-500 mb-1">Total Income</div>
+                    <div id="accountIncomeVal" class="text-2xl font-bold text-[#1d6ff2]">0.00</div>
+                    <div class="text-xs font-bold text-[#1d6ff2] mt-0.5">ETB</div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl card-shadow overflow-hidden divide-y divide-slate-100">
+                <button type="button" data-acc="ledger" class="acc-item w-full flex items-center justify-between px-4 py-4 hover:bg-slate-50 cursor-pointer text-left"><span class="text-[15px] font-semibold text-slate-800">Balance Detail</span><span class="text-slate-300 text-lg">&rsaquo;</span></button>
+                <button type="button" data-acc="messages" class="acc-item w-full flex items-center justify-between px-4 py-4 hover:bg-slate-50 cursor-pointer text-left"><div class="flex items-center gap-2.5"><span class="text-[15px] font-semibold text-slate-800">Messages</span><span id="notifBadge" class="hidden px-2 py-0.5 rounded-full bg-[#1d6ff2] text-white text-[11px] font-bold">0</span></div><span class="text-slate-300 text-lg">&rsaquo;</span></button>
+                <button type="button" data-acc="bankCard" class="acc-item w-full flex items-center justify-between px-4 py-4 hover:bg-slate-50 cursor-pointer text-left"><span class="text-[15px] font-semibold text-slate-800">Bank Card</span><span class="text-slate-300 text-lg">&rsaquo;</span></button>
+                <button type="button" data-acc="giftCode" class="acc-item w-full flex items-center justify-between px-4 py-4 hover:bg-slate-50 cursor-pointer text-left"><span class="text-[15px] font-semibold text-slate-800">Gift Code</span><span class="text-slate-300 text-lg">&rsaquo;</span></button>
+                <button type="button" data-acc="register" class="acc-item w-full flex items-center justify-between px-4 py-4 hover:bg-slate-50 cursor-pointer text-left"><span class="text-[15px] font-semibold text-[#1d6ff2]">Edit Name &amp; Phone</span><span class="text-slate-300 text-lg">&rsaquo;</span></button>
+                <button type="button" data-acc="admin" id="accAdminBtn" class="acc-item hidden w-full flex items-center justify-between px-4 py-4 hover:bg-blue-50 cursor-pointer text-left"><span class="text-[15px] font-semibold text-[#1d6ff2]">Admin Console</span><span class="text-blue-300 text-lg">&rsaquo;</span></button>
+                <button type="button" data-acc="about" class="acc-item w-full flex items-center justify-between px-4 py-4 hover:bg-slate-50 cursor-pointer text-left"><span class="text-[15px] font-semibold text-slate-800">Support</span><span class="text-slate-300 text-lg">&rsaquo;</span></button>
+            </div>
+
+            <button id="logoutBtn" type="button" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#14171c] to-[#1d6ff2] text-white text-[15px] font-bold shadow cursor-pointer">Close App</button>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 6. DEPOSIT PAGE (page-deposit - 3-step manual)            -->
+        <!-- ========================================================= -->
         <section id="page-deposit" class="page-view hidden flex-col gap-3.5">
-            <div class="flex items-center justify-between">
-                <button type="button" data-back="page-home" class="back-nav px-3 py-1.5 rounded-xl bg-white card-shadow text-xs font-bold cursor-pointer">← Back</button>
-                <span class="text-sm font-bold text-slate-800">Deposit</span>
-                <span class="text-[10px] text-slate-400">Min: <span id="depMinHint">1,000</span></span>
+            <header class="flex items-center justify-between">
+                <button type="button" data-back="page-home" class="back-nav pill-shadow w-10 h-10 rounded-full bg-white text-[#1d6ff2] flex items-center justify-center cursor-pointer"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></button>
+                <span class="text-sm font-bold text-slate-800">Manual Deposit</span>
+                <button id="depLangBtn" type="button" class="pill-shadow px-3.5 py-2 rounded-full bg-white text-xs font-bold text-[#1d6ff2] cursor-pointer">EN</button>
+            </header>
+
+            <div class="bg-white rounded-full pill-shadow p-1 grid grid-cols-3 gap-1 text-xs font-bold">
+                <div id="depPill1" class="py-2 rounded-full bg-[#1d6ff2] text-white text-center">1.Submit</div>
+                <div id="depPill2" class="py-2 rounded-full text-[#1d6ff2] text-center">2.Payment</div>
+                <div id="depPill3" class="py-2 rounded-full text-[#1d6ff2] text-center">3.Completed</div>
             </div>
-            <div class="grid grid-cols-3 gap-1 bg-[#eaf2ff] p-1 rounded-full text-xs font-bold">
-                <div id="depPill1" class="py-2 rounded-full bg-[#1d6ff2] text-white text-center">1. Amount</div>
-                <div id="depPill2" class="py-2 rounded-full text-[#1d6ff2] text-center">2. Transfer</div>
-                <div id="depPill3" class="py-2 rounded-full text-[#1d6ff2] text-center">3. Done</div>
+
+            <div id="depStep1" class="flex flex-col gap-3.5">
+                <div class="bg-white rounded-2xl card-shadow p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold text-slate-400">Amount (Min <span id="depMinHint">1,000</span> ETB)</span>
+                    </div>
+                    <div class="flex items-center gap-2 border-b border-slate-100 pb-3 mb-3">
+                        <span class="text-base font-bold text-slate-500">ETB</span>
+                        <input id="depAmountInput" type="number" min="1000" value="1000" class="w-full text-3xl font-extrabold text-slate-900 outline-none bg-transparent"/>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <button type="button" data-preset="1000" class="dep-chip chip-active px-3 py-1.5 rounded-full border text-xs font-bold cursor-pointer">1,000 ETB</button>
+                        <button type="button" data-preset="2000" class="dep-chip px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 text-xs font-bold cursor-pointer">2,000 ETB</button>
+                        <button type="button" data-preset="5000" class="dep-chip px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 text-xs font-bold cursor-pointer">5,000 ETB</button>
+                        <button type="button" data-preset="10000" class="dep-chip px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 text-xs font-bold cursor-pointer">10,000 ETB</button>
+                    </div>
+                    <div class="text-xs text-slate-500">Order No.: <span id="depOrderNo" class="font-semibold text-slate-700"></span></div>
+                </div>
+
+                <div id="depBankList" class="flex flex-col gap-2.5"></div>
+
+                <button id="depToStep2Btn" type="button" class="w-full py-3.5 rounded-2xl bg-[#1d6ff2] text-white text-sm font-bold shadow cursor-pointer">PROCEED TO PAY ETB <span id="depCtaAmt">1,000.00</span></button>
             </div>
-            <div id="depStep1" class="flex flex-col gap-3">
-                <div class="bg-white rounded-2xl card-shadow p-4 flex flex-col gap-3">
-                    <div class="flex justify-between text-[11px] text-slate-400"><span>Order No</span><span id="depOrderNo" class="font-mono text-slate-700">—</span></div>
-                    <input id="depAmountInput" type="number" placeholder="Enter amount (ETB)" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-bold"/>
-                    <div class="grid grid-cols-4 gap-2 text-xs font-bold">
-                        <button type="button" data-preset="1000" class="dep-chip py-2 rounded-xl border border-slate-200 cursor-pointer">1,000</button>
-                        <button type="button" data-preset="3000" class="dep-chip py-2 rounded-xl border border-slate-200 cursor-pointer">3,000</button>
-                        <button type="button" data-preset="5000" class="dep-chip py-2 rounded-xl border border-slate-200 cursor-pointer">5,000</button>
-                        <button type="button" data-preset="10000" class="dep-chip py-2 rounded-xl border border-slate-200 cursor-pointer">10,000</button>
+
+            <div id="depStep2" class="hidden flex-col gap-3.5">
+                <div class="mercedes-hero rounded-2xl p-5 text-white flex items-center justify-between">
+                    <div>
+                        <div class="text-[11px] text-slate-300 uppercase">Exact Transfer</div>
+                        <div class="text-2xl font-extrabold mt-0.5">ETB <span id="depStep2Amt">1,000.00</span></div>
+                        <div class="text-[11px] text-slate-300 mt-1" id="depStep2BankLabel">TeleBirr</div>
+                    </div>
+                    <div class="bg-white/10 rounded-xl px-3 py-2 text-center">
+                        <div class="text-[10px] text-slate-300">Expires</div>
+                        <div id="depTimer" class="text-base font-extrabold text-amber-300 font-mono">15:00</div>
                     </div>
                 </div>
-                <div id="depBankList" class="flex flex-col gap-2"></div>
-                <button type="button" id="depToStep2Btn" class="w-full py-3 rounded-2xl bg-[#1d6ff2] text-white text-sm font-bold cursor-pointer">Continue · ETB <span id="depCtaAmt">0.00</span></button>
-            </div>
-            <div id="depStep2" class="hidden flex-col gap-3">
+
                 <div class="bg-white rounded-2xl card-shadow p-4 flex flex-col gap-2.5 text-xs">
-                    <div class="flex justify-between"><span class="text-slate-400">Method</span><span id="depStep2BankLabel" class="font-bold text-slate-800">—</span></div>
-                    <div class="flex justify-between"><span class="text-slate-400">Amount</span><span class="font-bold text-[#1d6ff2]">ETB <span id="depStep2Amt">0.00</span></span></div>
-                    <div class="flex justify-between"><span class="text-slate-400">Expires In</span><span id="depTimer" class="font-mono font-bold text-rose-600">15:00</span></div>
-                    <hr class="border-slate-100"/>
-                    <div class="flex justify-between items-center"><span class="text-slate-400">Account Name</span><span class="flex items-center gap-2"><span id="depHolder" class="font-bold">—</span><button type="button" data-copy="depHolder" class="copy-el text-[#1d6ff2] font-bold cursor-pointer">Copy</button></span></div>
-                    <div class="flex justify-between items-center"><span class="text-slate-400">Account Number</span><span class="flex items-center gap-2"><span id="depAccount" class="font-mono font-bold">—</span><button type="button" data-copy="depAccount" class="copy-el text-[#1d6ff2] font-bold cursor-pointer">Copy</button></span></div>
+                    <div class="flex items-center justify-between bg-slate-50 rounded-xl px-3 py-2.5">
+                        <div><div class="text-slate-400">Account Holder</div><div id="depHolder" class="font-bold text-slate-800">—</div></div>
+                        <button type="button" data-copy="depHolder" class="copy-el px-3 py-1 rounded-lg bg-white border text-[#1d6ff2] font-bold cursor-pointer">Copy</button>
+                    </div>
+                    <div class="flex items-center justify-between bg-slate-50 rounded-xl px-3 py-2.5">
+                        <div><div class="text-slate-400">Account Number</div><div id="depAccount" class="font-bold text-slate-800 font-mono">—</div></div>
+                        <button type="button" data-copy="depAccount" class="copy-el px-3 py-1 rounded-lg bg-white border text-[#1d6ff2] font-bold cursor-pointer">Copy</button>
+                    </div>
                 </div>
-                <div class="bg-white rounded-2xl card-shadow p-4 flex flex-col gap-2.5">
-                    <input id="depSender" type="text" placeholder="Your sender phone / account" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"/>
-                    <textarea id="depTxId" rows="3" placeholder="Paste payment confirmation SMS or Tx ID" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"></textarea>
-                    <button type="button" id="depSubmitProofBtn" class="w-full py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold cursor-pointer">Submit Deposit Proof</button>
+
+                <div class="bg-white rounded-2xl card-shadow p-4 flex flex-col gap-3">
+                    <div>
+                        <label for="depSender" class="block text-xs font-bold text-slate-700 mb-1">Your Sender Phone / Account</label>
+                        <input id="depSender" type="text" placeholder="09..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold outline-none focus:border-[#1d6ff2]"/>
+                    </div>
+                    <div>
+                        <label for="depTxId" class="block text-xs font-bold text-slate-700 mb-1">Transaction SMS / Reference *</label>
+                        <textarea id="depTxId" rows="3" placeholder="Paste full payment confirmation SMS or Tx ID..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold outline-none focus:border-[#1d6ff2]"></textarea>
+                    </div>
+                    <button id="depSubmitProofBtn" type="button" class="w-full py-3.5 rounded-2xl bg-[#1d6ff2] text-white text-sm font-bold shadow cursor-pointer">I HAVE PAID — SUBMIT DEPOSIT</button>
                 </div>
             </div>
-            <div id="depStep3" class="hidden flex-col gap-3">
-                <div class="bg-white rounded-2xl card-shadow p-6 text-center flex flex-col gap-2">
-                    <div class="text-lg font-extrabold text-emerald-600">Deposit Submitted</div>
-                    <div class="text-xs text-slate-500">Order: <span id="depDoneOrder" class="font-mono font-bold">—</span></div>
-                    <div id="depDoneAmt" class="text-xl font-extrabold text-slate-900">ETB 0.00</div>
-                    <button type="button" id="depNewBtn" class="mt-2 py-2.5 rounded-xl bg-[#1d6ff2] text-white text-xs font-bold cursor-pointer">New Deposit</button>
+
+            <div id="depStep3" class="hidden flex-col gap-3.5">
+                <div class="bg-white rounded-2xl card-shadow p-6 text-center flex flex-col items-center">
+                    <div class="animate-pop w-16 h-16 rounded-full bg-gradient-to-br from-emerald-400 to-[#1d6ff2] text-white flex items-center justify-center text-3xl font-extrabold mb-3">&#10003;</div>
+                    <h2 class="text-xl font-extrabold text-slate-900">Deposit Submitted</h2>
+                    <p class="text-xs text-slate-500 mt-1">Pending Admin Review. Funds will be credited once approved.</p>
                 </div>
+                <div class="bg-white rounded-2xl card-shadow p-4 text-xs flex flex-col gap-2">
+                    <div class="flex justify-between"><span class="text-slate-400">Status</span><span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 font-bold">Pending Review</span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Order No.</span><span id="depDoneOrder" class="font-bold text-slate-800"></span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Amount</span><span id="depDoneAmt" class="font-bold text-[#1d6ff2]"></span></div>
+                </div>
+                <button id="depNewBtn" type="button" class="w-full py-3.5 rounded-2xl bg-[#14171c] text-white text-sm font-bold cursor-pointer">Make Another Deposit</button>
             </div>
         </section>
 
-        <!-- WITHDRAW -->
+        <!-- ========================================================= -->
+        <!-- 7. WITHDRAW PAGE (page-withdraw)                          -->
+        <!-- ========================================================= -->
         <section id="page-withdraw" class="page-view hidden flex-col gap-3.5">
-            <div class="flex items-center justify-between">
-                <button type="button" data-back="page-home" class="back-nav px-3 py-1.5 rounded-xl bg-white card-shadow text-xs font-bold cursor-pointer">← Back</button>
-                <span class="text-sm font-bold text-slate-800">Withdraw</span>
-                <button type="button" id="openWithdrawHistoryBtn" class="text-xs font-bold text-[#1d6ff2] cursor-pointer">History</button>
+            <header class="mercedes-hero rounded-2xl px-4 py-3.5 flex items-center justify-between text-white shadow border border-slate-800">
+                <button type="button" data-back="page-home" class="back-nav w-9 h-9 rounded-full bg-white/10 flex items-center justify-center cursor-pointer"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></button>
+                <h1 class="text-base font-bold">Withdraw</h1>
+                <button id="openWithdrawHistoryBtn" type="button" aria-label="Withdraw Record" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center cursor-pointer"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg></button>
+            </header>
+
+            <div class="bg-white rounded-2xl card-shadow p-5">
+                <label for="wdAmountInput" class="block text-sm font-bold text-slate-800 mb-2.5">Amount (Min <span id="wdMinHint">500</span> ETB)</label>
+                <div class="flex items-center gap-2 rounded-2xl border-2 border-[#93c5fd] px-4 py-3 bg-slate-50/60">
+                    <span class="text-sm font-extrabold text-slate-400">ETB</span>
+                    <input id="wdAmountInput" type="number" min="500" step="any" placeholder="Enter Amount" class="w-full bg-transparent text-base font-bold outline-none"/>
+                </div>
+                <div class="mt-2.5 text-xs text-slate-500">Balance: <span id="wdBalanceText" class="font-bold text-slate-800">ETB 0.00</span></div>
             </div>
-            <div class="mercedes-hero rounded-2xl p-4 text-white card-shadow flex justify-between items-center">
-                <div><div class="text-[11px] text-slate-300">Available Balance</div><div id="wdBalanceText" class="text-xl font-extrabold">ETB 0.00</div></div>
-                <div class="text-[11px] text-slate-300">Min: <span id="wdMinHint">500</span> ETB</div>
+
+            <div class="bg-white rounded-2xl card-shadow p-5 border-2 border-[#93c5fd]/70">
+                <div class="text-sm font-extrabold text-[#1d6ff2] pb-2 mb-2 border-b border-slate-100">Fee: 10%</div>
+                <p id="wdFeeText" class="text-xs text-slate-500">Total deducted (incl. 10% fee): <span class="font-bold text-slate-800">ETB 0.00</span></p>
             </div>
-            <div class="bg-white rounded-2xl card-shadow p-4 flex flex-col gap-2 text-xs">
-                <div class="flex justify-between"><span class="text-slate-400">Name</span><span id="wdBoundName" class="font-bold">Not set</span></div>
-                <div class="flex justify-between"><span class="text-slate-400">Bank</span><span id="wdBoundBank" class="font-bold uppercase">telebirr</span></div>
-                <div class="flex justify-between"><span class="text-slate-400">Account</span><span id="wdBoundAccount" class="font-mono font-bold">Not set</span></div>
-                <button type="button" id="openBankSheetBtn" class="mt-1 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold cursor-pointer">Change Bank Account</button>
-            </div>
-            <div class="bg-white rounded-2xl card-shadow p-4 flex flex-col gap-3">
-                <input id="wdAmountInput" type="number" placeholder="Enter withdrawal amount (ETB)" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-bold"/>
-                <div id="wdFeeText" class="text-xs text-slate-500">Total deducted (incl. 10% fee): <span class="font-bold text-slate-800">ETB 0.00</span></div>
-                <button type="button" id="wdSubmitBtn" class="w-full py-3 rounded-xl bg-[#1d6ff2] text-white text-sm font-bold cursor-pointer">Withdraw ETB <span id="wdBtnAmt">0.00</span></button>
+
+            <button id="wdSubmitBtn" type="button" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#14171c] to-[#1d6ff2] text-white text-base font-bold shadow cursor-pointer">Withdraw <span id="wdBtnAmt">0.00</span></button>
+
+            <div class="bg-white rounded-2xl card-shadow p-5 border-2 border-[#93c5fd]/70 flex flex-col gap-3 text-sm">
+                <div class="flex justify-between pb-2 border-b border-slate-100"><span class="text-slate-400">Real Name</span><span id="wdBoundName" class="font-bold text-slate-800">—</span></div>
+                <div class="flex justify-between pb-2 border-b border-slate-100"><span class="text-slate-400">Bank</span><span id="wdBoundBank" class="font-bold text-[#1d6ff2]">telebirr</span></div>
+                <div class="flex justify-between pb-2 border-b border-slate-100"><span class="text-slate-400">Bank Account</span><span id="wdBoundAccount" class="font-bold text-slate-800">—</span></div>
+                <button id="openBankSheetBtn" type="button" class="w-full py-3 rounded-full border-2 border-[#93c5fd] text-[#1d6ff2] text-sm font-bold cursor-pointer">Bind Bank Card</button>
             </div>
         </section>
 
-        <!-- WITHDRAW RECORDS -->
+        <!-- ========================================================= -->
+        <!-- 8. WITHDRAW RECORD PAGE (page-withdraw-record)            -->
+        <!-- ========================================================= -->
         <section id="page-withdraw-record" class="page-view hidden flex-col gap-3.5">
-            <div class="flex items-center justify-between">
-                <button type="button" data-back="page-withdraw" class="back-nav px-3 py-1.5 rounded-xl bg-white card-shadow text-xs font-bold cursor-pointer">← Back</button>
-                <span class="text-sm font-bold text-slate-800">Records (<span id="wrCount">0</span>)</span>
-                <span class="text-xs font-bold text-[#1d6ff2]">ETB <span id="wrBalance">0.00</span></span>
+            <header class="flex items-center justify-between py-1">
+                <button type="button" data-back="page-withdraw" class="back-nav pill-shadow w-10 h-10 rounded-full bg-white text-[#1d6ff2] flex items-center justify-center cursor-pointer"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></button>
+                <h1 class="text-[17px] font-bold text-slate-800">Transaction Records</h1>
+                <button type="button" data-back="page-withdraw" class="back-nav pill-shadow w-10 h-10 rounded-full bg-white text-[#1d6ff2] flex items-center justify-center text-xl font-bold cursor-pointer">+</button>
+            </header>
+
+            <div class="bg-white rounded-2xl card-shadow overflow-hidden">
+                <div class="px-5 py-4 border-b border-dashed border-slate-100">
+                    <div class="text-xs text-slate-400 mb-1">// Withdrawable balance</div>
+                    <div class="text-3xl font-extrabold text-[#1d6ff2]"><span id="wrBalance">0.00</span> <span class="text-sm text-slate-600">ETB</span></div>
+                </div>
+                <div class="grid grid-cols-2 py-3.5 text-center">
+                    <div class="border-r border-slate-100"><div class="text-xs text-slate-400">Records</div><div id="wrCount" class="text-base font-bold text-slate-800">0</div></div>
+                    <div><div class="text-xs text-slate-400">Status</div><div class="text-base font-bold text-emerald-600">Live</div></div>
+                </div>
             </div>
-            <div id="withdrawRecordsList" class="flex flex-col gap-2.5"></div>
+
+            <div id="withdrawRecordsList" class="flex flex-col gap-3"></div>
         </section>
 
-        <!-- GIFT CODE -->
+        <!-- ========================================================= -->
+        <!-- 9. GIFT CODE PAGE (page-gift)                             -->
+        <!-- ========================================================= -->
         <section id="page-gift" class="page-view hidden flex-col gap-3.5">
-            <div class="flex items-center justify-between">
-                <button type="button" data-back="page-account" class="back-nav px-3 py-1.5 rounded-xl bg-white card-shadow text-xs font-bold cursor-pointer">← Back</button>
-                <span class="text-sm font-bold text-slate-800">Gift Code</span>
-                <span class="w-10"></span>
+            <header class="flex items-center justify-between py-1">
+                <button type="button" data-back="page-account" class="back-nav pill-shadow w-10 h-10 rounded-full bg-white text-slate-800 flex items-center justify-center cursor-pointer"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></button>
+                <h1 class="text-[17px] font-bold text-slate-800">Gift Code</h1>
+                <div class="w-10 h-10"></div>
+            </header>
+
+            <div class="mercedes-accent-hero rounded-3xl p-6 text-center text-white shadow-lg flex flex-col items-center">
+                <svg class="w-16 h-16 mb-2" viewBox="0 0 100 100">
+                    <path d="M50 32 C38 14, 22 18, 28 30 C32 36, 44 34, 50 32 Z" fill="#ef4444"/>
+                    <path d="M50 32 C62 14, 78 18, 72 30 C68 36, 56 34, 50 32 Z" fill="#dc2626"/>
+                    <rect x="16" y="32" width="68" height="16" rx="4" fill="#facc15"/>
+                    <rect x="44" y="32" width="12" height="16" fill="#ef4444"/>
+                    <rect x="21" y="48" width="58" height="38" rx="5" fill="#eab308"/>
+                    <rect x="44" y="48" width="12" height="38" fill="#dc2626"/>
+                </svg>
+                <h2 class="text-2xl font-extrabold">Mystery Gift Code</h2>
+                <p class="text-xs text-slate-200 mt-1">Redeem a promotional code directly to your live balance</p>
             </div>
+
             <div class="bg-white rounded-2xl card-shadow p-5 flex flex-col gap-3">
-                <input id="giftCodeInput" type="text" placeholder="Enter gift code" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-bold uppercase"/>
-                <button type="button" id="redeemGiftBtn" class="w-full py-3 rounded-xl bg-[#1d6ff2] text-white text-sm font-bold cursor-pointer">Redeem Code</button>
-                <div id="giftResultText" class="text-xs text-center text-slate-500"></div>
+                <label for="giftCodeInput" class="text-sm font-bold text-slate-800">Gift Code Key</label>
+                <input id="giftCodeInput" type="text" placeholder="Enter gift code" class="w-full rounded-2xl bg-[#f4f6fa] border border-slate-200 px-4 py-3 text-sm font-semibold uppercase outline-none focus:border-[#1d6ff2]"/>
+                <button id="redeemGiftBtn" type="button" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#14171c] to-[#1d6ff2] text-white text-sm font-bold cursor-pointer">Redeem Gift Code</button>
+                <p id="giftResultText" class="text-center text-xs text-slate-400">The result shows after redeeming</p>
             </div>
         </section>
 
-        <!-- PROFILE / REGISTER -->
+        <!-- ========================================================= -->
+        <!-- 10. PROFILE / REGISTER EDIT PAGE (page-register)          -->
+        <!-- ========================================================= -->
         <section id="page-register" class="page-view hidden flex-col gap-3.5">
-            <div class="flex items-center justify-between">
-                <button type="button" data-back="page-account" class="back-nav px-3 py-1.5 rounded-xl bg-white card-shadow text-xs font-bold cursor-pointer">← Back</button>
-                <span class="text-sm font-bold text-slate-800">Profile Settings</span>
-                <span class="w-10"></span>
+            <header class="flex items-center justify-between py-1">
+                <button type="button" data-back="page-account" class="back-nav pill-shadow w-10 h-10 rounded-full bg-white text-slate-800 flex items-center justify-center cursor-pointer"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></button>
+                <span class="text-sm font-bold text-slate-800">Profile Details</span>
+                <div class="w-10 h-10"></div>
+            </header>
+
+            <div class="mercedes-hero rounded-3xl py-6 px-5 text-center text-white flex flex-col items-center">
+                <svg class="w-16 h-16 text-[#c8d0d8]" viewBox="0 0 200 200"><use href="#mb-star"/></svg>
+                <span class="mercedes-wordmark text-xs font-bold text-slate-200 mt-2">MERCEDES-BENZ</span>
             </div>
-            <form id="registerForm" class="bg-white rounded-2xl card-shadow p-5 flex flex-col gap-3">
-                <input id="regName" type="text" placeholder="Full Name" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"/>
-                <input id="regPhone" type="tel" placeholder="Phone Number" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"/>
-                <button type="submit" class="w-full py-3 rounded-xl bg-[#1d6ff2] text-white text-sm font-bold cursor-pointer">Save Profile</button>
+
+            <h1 class="text-2xl font-extrabold text-[#1d6ff2] px-1">Update Profile</h1>
+
+            <form id="registerForm" class="flex flex-col gap-3" novalidate>
+                <div class="bg-white rounded-2xl card-shadow px-4 py-3.5 border border-slate-200">
+                    <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Full Name</label>
+                    <input id="regName" type="text" placeholder="Your full name" class="w-full text-sm font-semibold outline-none"/>
+                </div>
+                <div class="bg-white rounded-2xl card-shadow px-4 py-3.5 border border-slate-200">
+                    <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Phone Number (Unique)</label>
+                    <input id="regPhone" type="tel" placeholder="09..." class="w-full text-sm font-semibold outline-none"/>
+                </div>
+                <button type="submit" class="w-full py-4 rounded-full bg-gradient-to-r from-[#14171c] to-[#1d6ff2] text-white text-sm font-extrabold tracking-widest uppercase shadow cursor-pointer">SAVE PROFILE</button>
             </form>
         </section>
 
-        <!-- ADMIN CONSOLE -->
+        <!-- ========================================================= -->
+        <!-- 11. ADMIN CONSOLE (page-admin)                            -->
+        <!-- ========================================================= -->
         <section id="page-admin" class="page-view hidden flex-col gap-3.5">
-            <div class="flex items-center justify-between">
-                <button type="button" data-back="page-account" class="back-nav px-3 py-1.5 rounded-xl bg-white card-shadow text-xs font-bold cursor-pointer">← Back</button>
-                <span class="text-sm font-bold text-slate-800">Admin Console</span>
-                <span class="w-10"></span>
+            <header class="mercedes-hero rounded-2xl px-4 py-3.5 flex items-center justify-between text-white shadow">
+                <button type="button" data-back="page-account" class="back-nav w-9 h-9 rounded-full bg-white/10 flex items-center justify-center cursor-pointer"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></button>
+                <h1 class="text-base font-bold">Admin Console</h1>
+                <div class="w-9 h-9"></div>
+            </header>
+            <div class="flex gap-2 overflow-x-auto pb-1">
+                <button type="button" onclick="admTab('overview')" data-at="overview" class="adm-tab flex-none px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold cursor-pointer">Overview</button>
+                <button type="button" onclick="admTab('deposits')" data-at="deposits" class="adm-tab flex-none px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold cursor-pointer">Deposits</button>
+                <button type="button" onclick="admTab('withdrawals')" data-at="withdrawals" class="adm-tab flex-none px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold cursor-pointer">Withdrawals</button>
+                <button type="button" onclick="admTab('users')" data-at="users" class="adm-tab flex-none px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold cursor-pointer">Users</button>
+                <button type="button" onclick="admTab('products')" data-at="products" class="adm-tab flex-none px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold cursor-pointer">Products</button>
+                <button type="button" onclick="admTab('codes')" data-at="codes" class="adm-tab flex-none px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold cursor-pointer">Codes</button>
+                <button type="button" onclick="admTab('settings')" data-at="settings" class="adm-tab flex-none px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold cursor-pointer">Settings</button>
             </div>
-            <div class="flex gap-1.5 overflow-x-auto pb-1">
-                <button type="button" data-at="overview" onclick="admTab('overview')" class="adm-tab adm-tab-active px-3 py-1.5 rounded-xl bg-white text-xs font-bold cursor-pointer">Overview</button>
-                <button type="button" data-at="deposits" onclick="admTab('deposits')" class="adm-tab px-3 py-1.5 rounded-xl bg-white text-xs font-bold cursor-pointer">Deposits</button>
-                <button type="button" data-at="withdrawals" onclick="admTab('withdrawals')" class="adm-tab px-3 py-1.5 rounded-xl bg-white text-xs font-bold cursor-pointer">Withdrawals</button>
-                <button type="button" data-at="users" onclick="admTab('users')" class="adm-tab px-3 py-1.5 rounded-xl bg-white text-xs font-bold cursor-pointer">Users</button>
-                <button type="button" data-at="products" onclick="admTab('products')" class="adm-tab px-3 py-1.5 rounded-xl bg-white text-xs font-bold cursor-pointer">Products</button>
-                <button type="button" data-at="codes" onclick="admTab('codes')" class="adm-tab px-3 py-1.5 rounded-xl bg-white text-xs font-bold cursor-pointer">Codes</button>
-                <button type="button" data-at="settings" onclick="admTab('settings')" class="adm-tab px-3 py-1.5 rounded-xl bg-white text-xs font-bold cursor-pointer">Settings</button>
-            </div>
-            <div id="admBody" class="flex flex-col gap-2.5"></div>
+            <div id="admBody" class="flex flex-col gap-3"></div>
         </section>
 
     </main>
 
-    <!-- BOTTOM NAV -->
-    <nav id="bottomNav" class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-100 z-40">
+    <!-- Fixed Bottom Navigation Bar -->
+    <nav id="bottomNav" class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-100 shadow-[0_-2px_12px_rgba(15,23,42,0.05)] z-40">
         <div class="max-w-[480px] mx-auto grid grid-cols-5 h-16">
-            <button type="button" data-page="page-home" class="nav-tab flex flex-col items-center justify-center gap-0.5 text-[#1d6ff2] cursor-pointer"><span class="text-[11px] font-semibold">Home</span></button>
-            <button type="button" data-page="page-products" class="nav-tab flex flex-col items-center justify-center gap-0.5 text-slate-400 cursor-pointer"><span class="text-[11px] font-semibold">Orders</span></button>
-            <button type="button" data-page="page-team" class="nav-tab flex flex-col items-center justify-center gap-0.5 text-slate-400 cursor-pointer"><span class="text-[11px] font-semibold">Team</span></button>
-            <button type="button" data-page="page-share" class="nav-tab flex flex-col items-center justify-center gap-0.5 text-slate-400 cursor-pointer"><span class="text-[11px] font-semibold">Share</span></button>
-            <button type="button" data-page="page-account" class="nav-tab flex flex-col items-center justify-center gap-0.5 text-slate-400 cursor-pointer"><span class="text-[11px] font-semibold">Account</span></button>
+            <button type="button" data-page="page-home" class="nav-tab flex flex-col items-center justify-center gap-1 text-[#1d6ff2] cursor-pointer">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6a1 1 0 00-1-1h-3a1 1 0 00-1 1v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+                <span class="text-[11px] font-semibold">Home</span>
+            </button>
+            <button type="button" data-page="page-products" class="nav-tab flex flex-col items-center justify-center gap-1 text-slate-400 cursor-pointer">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3L3 7.5 12 12l9-4.5L12 3zM3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/></svg>
+                <span class="text-[11px] font-medium">Products</span>
+            </button>
+            <button type="button" data-page="page-team" class="nav-tab flex flex-col items-center justify-center gap-1 text-slate-400 cursor-pointer">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                <span class="text-[11px] font-medium">Team</span>
+            </button>
+            <button type="button" data-page="page-share" class="nav-tab flex flex-col items-center justify-center gap-1 text-slate-400 cursor-pointer">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 8l5 4-5 4v-2.5c-4.5 0-8 1.5-10 4.5 1-5 4.5-8.5 10-9V8z"/></svg>
+                <span class="text-[11px] font-medium">Share</span>
+            </button>
+            <button type="button" data-page="page-account" class="nav-tab flex flex-col items-center justify-center gap-1 text-slate-400 cursor-pointer">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12a4 4 0 100-8 4 4 0 000 8zM5 20a7 7 0 0114 0"/></svg>
+                <span class="text-[11px] font-medium">Account</span>
+            </button>
         </div>
     </nav>
 
-    <!-- WELCOME MODAL -->
-    <div id="welcomeModal" class="hidden fixed inset-0 z-50 items-center justify-center p-4">
-        <div id="welcomeBackdrop" class="absolute inset-0 bg-black/65 opacity-0 transition-opacity"></div>
-        <div id="welcomePanel" class="relative bg-white rounded-3xl p-5 w-full max-w-sm opacity-0 scale-95 transition-all text-center flex flex-col gap-3">
-            <div id="welcomeBrand" class="mercedes-wordmark text-base font-bold text-[#14171c]">MERCEDES-BENZ</div>
-            <p class="text-xs text-slate-500">Welcome to the Mercedes-Benz investment Mini App.</p>
-            <div class="grid grid-cols-2 gap-2">
-                <button type="button" id="welcomeTelegramBtn" class="py-2.5 rounded-xl bg-[#1d6ff2] text-white text-xs font-bold cursor-pointer">Support</button>
-                <button type="button" id="welcomeCloseBtn" class="py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">Close</button>
+    <!-- Welcome Announcement Modal -->
+    <div id="welcomeModal" class="fixed inset-0 z-50 hidden items-center justify-center px-3.5 py-6">
+        <div id="welcomeBackdrop" class="modal-backdrop absolute inset-0 bg-slate-900/65 opacity-0"></div>
+        <div id="welcomePanel" class="modal-panel relative z-10 w-full max-w-[420px] flex flex-col gap-3 opacity-0 scale-95">
+            <div class="relative bg-white rounded-[28px] p-5 shadow-2xl">
+                <button id="welcomeCloseBtn" type="button" aria-label="Close" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold cursor-pointer">&times;</button>
+                <div class="flex flex-col items-center mb-4">
+                    <svg class="w-11 h-11 text-[#14171c]" viewBox="0 0 200 200"><use href="#mb-star"/></svg>
+                    <h2 id="welcomeBrand" class="text-2xl font-extrabold text-[#1d6ff2] mt-1">Mercedes-Benz</h2>
+                </div>
+                <div class="grid grid-cols-2 gap-3 mb-3.5">
+                    <div class="border border-slate-100 rounded-2xl p-3 shadow-sm"><div class="text-xs font-bold text-slate-800">Daily Income<br>Daily Withdrawal</div><div class="w-7 h-[3px] bg-[#1d6ff2] rounded-full my-1.5"></div><p class="text-[11px] text-slate-500">Earnings credited daily at 00:00 (Ethiopia time)</p></div>
+                    <div class="border border-slate-100 rounded-2xl p-3 shadow-sm"><div class="text-xs font-bold text-slate-800">Withdrawal Hours</div><div class="w-7 h-[3px] bg-[#1d6ff2] rounded-full my-1.5"></div><p class="text-[11px] text-slate-500">9:00 AM - 5:00 PM</p></div>
+                </div>
+                <div class="bg-[#eef4ff] rounded-2xl p-3.5 flex flex-col gap-2 text-xs font-semibold">
+                    <div class="bg-white rounded-xl px-3.5 py-2 flex justify-between items-center"><span>Level 1 commission</span><span class="px-2.5 py-1 rounded-lg bg-[#1d6ff2] text-white font-bold">25%</span></div>
+                    <div class="bg-white rounded-xl px-3.5 py-2 flex justify-between items-center"><span>Level 2 commission</span><span class="px-2.5 py-1 rounded-lg bg-[#1d6ff2] text-white font-bold">3%</span></div>
+                    <div class="bg-white rounded-xl px-3.5 py-2 flex justify-between items-center"><span>Level 3 commission</span><span class="px-2.5 py-1 rounded-lg bg-[#1d6ff2] text-white font-bold">2%</span></div>
+                </div>
+            </div>
+            <button id="welcomeTelegramBtn" type="button" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#2ba8ea] to-[#34b6f3] text-white text-sm font-bold shadow-lg cursor-pointer">Telegram Support</button>
+        </div>
+    </div>
+
+    <!-- Buy Confirmation Modal -->
+    <div id="buyModal" class="fixed inset-0 z-50 hidden items-center justify-center px-5">
+        <div id="buyBackdrop" class="modal-backdrop absolute inset-0 bg-slate-900/55 opacity-0"></div>
+        <div id="buyPanel" class="modal-panel relative z-10 w-full max-w-xs bg-white rounded-2xl p-5 shadow-2xl opacity-0 scale-95 text-center">
+            <h3 id="buyTitle" class="text-base font-bold text-slate-900 mb-1">Confirm Purchase</h3>
+            <p id="buyDesc" class="text-xs text-slate-500 mb-3"></p>
+            <div class="grid grid-cols-2 gap-2.5">
+                <button id="buyCancelBtn" type="button" class="py-2.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">Cancel</button>
+                <button id="buyConfirmBtn" type="button" class="py-2.5 rounded-full bg-[#1d6ff2] text-white text-xs font-bold cursor-pointer">Confirm</button>
             </div>
         </div>
     </div>
 
-    <!-- INFO MODAL -->
-    <div id="infoModal" class="hidden fixed inset-0 z-50 items-center justify-center p-4">
-        <div id="infoBackdrop" class="absolute inset-0 bg-black/65 opacity-0 transition-opacity"></div>
-        <div id="infoPanel" class="relative bg-white rounded-3xl p-5 w-full max-w-sm max-h-[80vh] flex flex-col gap-3 opacity-0 scale-95 transition-all">
-            <div class="flex justify-between items-center">
-                <h3 id="infoModalTitle" class="text-sm font-bold text-slate-900">Info</h3>
-                <button type="button" id="infoCloseBtn" class="text-xs font-bold text-slate-500 cursor-pointer">Close</button>
+    <!-- Generic Info / Ledger Modal -->
+    <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center px-4">
+        <div id="infoBackdrop" class="modal-backdrop absolute inset-0 bg-slate-900/55 opacity-0"></div>
+        <div id="infoPanel" class="modal-panel relative z-10 w-full max-w-sm bg-white rounded-2xl p-5 shadow-2xl opacity-0 scale-95">
+            <div class="flex items-center justify-between mb-3">
+                <h3 id="infoModalTitle" class="text-base font-bold text-slate-900">Info</h3>
+                <button id="infoCloseBtn" type="button" class="text-slate-400 font-bold text-lg cursor-pointer">&times;</button>
             </div>
-            <div id="infoModalBody" class="overflow-y-auto text-xs text-slate-600 flex flex-col gap-1"></div>
+            <div id="infoModalBody" class="text-xs text-slate-600 max-h-72 overflow-y-auto flex flex-col gap-2"></div>
         </div>
     </div>
 
-    <!-- BUY MODAL -->
-    <div id="buyModal" class="hidden fixed inset-0 z-50 items-center justify-center p-4">
-        <div id="buyBackdrop" class="absolute inset-0 bg-black/65 opacity-0 transition-opacity"></div>
-        <div id="buyPanel" class="relative bg-white rounded-3xl p-5 w-full max-w-sm opacity-0 scale-95 transition-all flex flex-col gap-3 text-center">
-            <h3 id="buyTitle" class="text-base font-bold text-slate-900">Confirm Purchase</h3>
-            <p id="buyDesc" class="text-xs text-slate-500"></p>
-            <div class="grid grid-cols-2 gap-2">
-                <button type="button" id="buyCancelBtn" class="py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">Cancel</button>
-                <button type="button" id="buyConfirmBtn" class="py-2.5 rounded-xl bg-[#1d6ff2] text-white text-xs font-bold cursor-pointer">Confirm</button>
+    <!-- Bank Card Info Bottom Sheet (Dark Theme) -->
+    <div id="bankSheet" class="fixed inset-0 z-50 hidden flex-col justify-end">
+        <div id="bankSheetBackdrop" class="sheet-backdrop absolute inset-0 bg-black/65 opacity-0"></div>
+        <div id="bankSheetPanel" class="sheet-panel relative z-10 w-full max-w-[480px] mx-auto bg-[#262b23] text-[#f3f4f6] rounded-t-[28px] pt-3 pb-6 px-4 shadow-2xl translate-y-full border-t border-white/10">
+            <div class="w-10 h-1.5 rounded-full bg-white/20 mx-auto mb-3"></div>
+            <div class="flex items-center justify-between pb-2.5 border-b border-white/10 mb-2">
+                <h2 class="text-sm font-bold">Bind Withdrawal Bank</h2>
+                <button id="saveBankSheetBtn" type="button" class="px-3 py-1 rounded-full bg-emerald-500 text-slate-950 text-xs font-bold cursor-pointer">Save &amp; Bind</button>
             </div>
+            <div class="grid grid-cols-2 gap-2 mb-2">
+                <input id="sheetNameInput" type="text" placeholder="Real Name" class="rounded-xl bg-white/10 border border-white/15 px-3 py-2 text-xs text-white outline-none"/>
+                <input id="sheetAccountInput" type="text" placeholder="Account / Phone" class="rounded-xl bg-white/10 border border-white/15 px-3 py-2 text-xs text-white font-mono outline-none"/>
+            </div>
+            <div id="bankSheetList" class="max-h-52 overflow-y-auto divide-y divide-white/5"></div>
         </div>
     </div>
 
-    <!-- BANK BOTTOM SHEET -->
-    <div id="bankSheet" class="hidden fixed inset-0 z-50 items-end justify-center">
-        <div id="bankSheetBackdrop" class="absolute inset-0 bg-black/65 opacity-0 transition-opacity"></div>
-        <div id="bankSheetPanel" class="relative w-full max-w-[480px] bg-[#14171c] text-white rounded-t-3xl p-5 translate-y-full transition-transform flex flex-col gap-3">
-            <div class="text-sm font-bold">Bind Bank Account</div>
-            <input id="sheetNameInput" type="text" placeholder="Account Holder Name" class="w-full rounded-xl bg-white/10 border border-white/15 px-3 py-2 text-xs text-white"/>
-            <input id="sheetAccountInput" type="text" placeholder="Account / Phone Number" class="w-full rounded-xl bg-white/10 border border-white/15 px-3 py-2 text-xs text-white"/>
-            <div id="bankSheetList" class="flex flex-col divide-y divide-white/10 rounded-xl overflow-hidden border border-white/10"></div>
-            <button type="button" id="saveBankSheetBtn" class="w-full py-3 rounded-xl bg-[#1d6ff2] text-white text-sm font-bold cursor-pointer">Save Bank Card</button>
-        </div>
-    </div>
-
-    <!-- TOAST -->
-    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full bg-[#14171c] text-white text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity"></div>
+    <!-- Floating Toast -->
+    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 bg-[#14171c]/95 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl border border-white/10 opacity-0 pointer-events-none transition-opacity duration-200 z-[70] whitespace-nowrap"></div>
 
     <script>
-
         const tg = window.Telegram && window.Telegram.WebApp;
         const BOT = new URLSearchParams(location.search).get('b') || new URLSearchParams(location.search).get('bot');
         const API_BASE = 'https://gmae-production-90b6f4b7.up.railway.app';
@@ -571,10 +930,18 @@
                     const notForSale = price > 15000;
                     const per = +(price * p.daily_return_pct / 100).toFixed(2);
                     const total = +(per * p.duration_days).toFixed(2);
+                    const rawImg = p.image_url || p.image || p.img || p.photo || p.thumbnail || '';
+                    const imgSrc = rawImg
+                        ? (/^https?:\/\//i.test(rawImg) || rawImg.startsWith('data:') ? rawImg : API_BASE + (rawImg.startsWith('/') ? '' : '/') + rawImg)
+                        : '';
                     return `<article class="bg-white rounded-2xl card-shadow p-3.5 grid grid-cols-12 gap-3.5 items-stretch">
                         <div class="col-span-5 relative rounded-xl overflow-hidden mercedes-hero min-h-[155px] flex flex-col items-center justify-center p-2">
-                            <svg class="w-12 h-12 text-[#c8d0d8] mb-1.5" viewBox="0 0 200 200"><use href="#mb-star"/></svg>
-                            <span class="mercedes-wordmark text-[9px] ${notForSale ? 'text-rose-300' : 'text-amber-200'} font-bold text-center">${notForSale ? 'NOT FOR SALE' : esc(p.payout_period || 'DAILY').toUpperCase()}</span>
+                            ${imgSrc
+                                ? `<img src="${esc(imgSrc)}" alt="${esc(p.name)}" loading="lazy" class="w-full h-full object-cover absolute inset-0" onerror="this.remove();this.nextElementSibling.classList.remove('hidden')"/>
+                                   <svg class="hidden w-12 h-12 text-[#c8d0d8] mb-1.5" viewBox="0 0 200 200"><use href="#mb-star"/></svg>`
+                                : `<svg class="w-12 h-12 text-[#c8d0d8] mb-1.5" viewBox="0 0 200 200"><use href="#mb-star"/></svg>`
+                            }
+                            <span class="relative z-10 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur mercedes-wordmark text-[9px] ${notForSale ? 'text-rose-300' : 'text-amber-200'} font-bold text-center">${notForSale ? 'NOT FOR SALE' : esc(p.payout_period || 'DAILY').toUpperCase()}</span>
                         </div>
                         <div class="col-span-7 flex flex-col justify-between">
                             <h3 class="text-[15px] font-bold text-[#1d6ff2] text-center leading-tight mb-2">${esc(p.name)}</h3>
@@ -968,7 +1335,6 @@
                 showToast('Settings saved');
             } catch (e) { showToast(e.message); }
         }
-    
     </script>
 </body>
 </html>
