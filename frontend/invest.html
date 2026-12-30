@@ -580,10 +580,10 @@
             </header>
 
             <div class="bg-white rounded-2xl card-shadow p-5">
-                <label for="wdAmountInput" class="block text-sm font-bold text-slate-800 mb-2.5">Amount (Min <span id="wdMinHint">500</span> ETB)</label>
+                <label for="wdAmountInput" class="block text-sm font-bold text-slate-800 mb-2.5">Amount (Min <span id="wdMinHint">300</span> ETB)</label>
                 <div class="flex items-center gap-2 rounded-2xl border-2 border-[#93c5fd] px-4 py-3 bg-slate-50/60">
                     <span class="text-sm font-extrabold text-slate-400">ETB</span>
-                    <input id="wdAmountInput" type="number" min="500" step="any" placeholder="Enter Amount" class="w-full bg-transparent text-base font-bold outline-none"/>
+                    <input id="wdAmountInput" type="number" min="300" step="any" placeholder="Enter Amount" class="w-full bg-transparent text-base font-bold outline-none"/>
                 </div>
                 <div class="mt-2.5 text-xs text-slate-500">Balance: <span id="wdBalanceText" class="font-bold text-slate-800">ETB 0.00</span></div>
             </div>
@@ -812,7 +812,7 @@
         const API_BASE = 'https://gmae-production-90b6f4b7.up.railway.app';
         const API = API_BASE + '/api/mini/' + BOT + '/invest';
 
-        let CU = null, SET = {}, LIMITS = { min_deposit: 1000, min_withdraw: 500, fee_rate: 0.1 };
+        let CU = null, SET = {}, LIMITS = { min_deposit: 1000, min_withdraw: 300, fee_rate: 0.1 };
         let PRODS = [], ORDERS = [], TXS = [], REF_LINK = '', REF_STATS = null, NOTIFS = [];
         let boundBank = localStorage.getItem('mb_bank') || 'telebirr';
         let boundName = localStorage.getItem('mb_bname') || '';
@@ -863,7 +863,8 @@
                     document.getElementById('welcomeBrand').textContent = SET.brand_name;
                 }
                 document.getElementById('depMinHint').textContent = LIMITS.min_deposit.toLocaleString();
-                document.getElementById('wdMinHint').textContent = LIMITS.min_withdraw.toLocaleString();
+                document.getElementById('wdMinHint').textContent = Number(LIMITS.min_withdraw || 300).toLocaleString();
+                document.getElementById('wdAmountInput').min = Number(LIMITS.min_withdraw || 300);
                 document.getElementById('regName').value = CU.name || '';
                 document.getElementById('regPhone').value = CU.phone_number || '';
                 if (CU.role === 'admin') document.getElementById('accAdminBtn').classList.remove('hidden');
@@ -1337,6 +1338,7 @@
                         <input id="asCn" value="${esc(SET.cbe_number || '')}" placeholder="CBE Account" class="rounded-xl border px-3 py-2"/>
                         <input id="asCm" value="${esc(SET.cbe_name || '')}" placeholder="CBE Name" class="rounded-xl border px-3 py-2"/>
                         <input id="asSup" value="${esc(SET.support || '')}" placeholder="Support @username" class="rounded-xl border px-3 py-2"/>
+                        <input id="asMinWd" type="number" value="${esc(LIMITS.min_withdraw || 300)}" placeholder="Min Withdraw (ETB)" class="rounded-xl border px-3 py-2"/>
                         <button onclick="admSaveSet()" class="py-2.5 rounded-xl bg-[#1d6ff2] text-white font-bold cursor-pointer">Save Settings</button>
                     </div>`;
                 }
@@ -1406,8 +1408,12 @@
                     telebirr_name: document.getElementById('asTm').value.trim(),
                     cbe_number: document.getElementById('asCn').value.trim(),
                     cbe_name: document.getElementById('asCm').value.trim(),
-                    support: document.getElementById('asSup').value.trim()
+                    support: document.getElementById('asSup').value.trim(),
+                    min_withdraw: Number(document.getElementById('asMinWd').value) || 300
                 });
+                LIMITS.min_withdraw = Number(document.getElementById('asMinWd').value) || 300;
+                document.getElementById('wdMinHint').textContent = LIMITS.min_withdraw.toLocaleString();
+                document.getElementById('wdAmountInput').min = LIMITS.min_withdraw;
                 showToast('Settings saved');
             } catch (e) { showToast(e.message); }
         }
