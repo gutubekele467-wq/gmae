@@ -1294,7 +1294,34 @@
                     </div>`).join('');
                 } else if (t === 'products') {
                     const d = await admApi('/admin/products');
-                    el.innerHTML = (d.products || []).map(p => `<div class="bg-white rounded-2xl card-shadow p-4 text-xs"><b>${esc(p.name)}</b> — ${fmt(p.price)} ETB · ${p.daily_return_pct}% / ${p.payout_period} · ${p.duration_days}x</div>`).join('');
+                    window._admProds = d.products || [];
+                    el.innerHTML = `<div class="bg-white rounded-2xl card-shadow p-4 flex flex-col gap-2 text-xs">
+                        <div class="flex items-center justify-between">
+                            <span id="apTitle" class="font-bold text-slate-800">Add New Product</span>
+                            <button id="apCancelBtn" type="button" onclick="admResetProd()" class="hidden text-rose-600 font-bold cursor-pointer">Cancel</button>
+                        </div>
+                        <input id="apId" type="hidden"/>
+                        <input id="apName" placeholder="Product Name (e.g. G-Class)" class="rounded-xl border border-slate-200 px-3 py-2 outline-none"/>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input id="apPrice" type="number" step="any" placeholder="Price (ETB)" class="rounded-xl border border-slate-200 px-3 py-2 outline-none"/>
+                            <input id="apReturn" type="number" step="any" placeholder="Return %" class="rounded-xl border border-slate-200 px-3 py-2 outline-none"/>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input id="apPeriod" value="daily" placeholder="Period (daily)" class="rounded-xl border border-slate-200 px-3 py-2 outline-none"/>
+                            <input id="apDays" type="number" placeholder="Payouts (days)" class="rounded-xl border border-slate-200 px-3 py-2 outline-none"/>
+                        </div>
+                        <input id="apImg" placeholder="Image URL (optional)" class="rounded-xl border border-slate-200 px-3 py-2 outline-none"/>
+                        <button id="apSaveBtn" type="button" onclick="admSaveProd()" class="py-2.5 rounded-xl bg-[#1d6ff2] text-white font-bold cursor-pointer">Add Product</button>
+                    </div>` + (window._admProds.map(p => `<div class="bg-white rounded-2xl card-shadow p-4 text-xs flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="font-bold text-slate-800">${esc(p.name)}</div>
+                            <div class="text-slate-500">${fmt(p.price)} ETB · ${p.daily_return_pct}% / ${esc(p.payout_period || 'daily')} · ${p.duration_days}x</div>
+                        </div>
+                        <div class="flex gap-1.5 flex-shrink-0">
+                            <button type="button" onclick="admEditProd('${p.id}')" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold cursor-pointer">Edit</button>
+                            <button type="button" onclick="admDelProd('${p.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600 font-bold cursor-pointer">Del</button>
+                        </div>
+                    </div>`).join('') || '<div class="text-center text-xs text-slate-400 py-4">No products yet.</div>');
                 } else if (t === 'codes') {
                     const d = await admApi('/admin/giveaways');
                     el.innerHTML = `<div class="bg-white rounded-2xl card-shadow p-4 flex flex-col gap-2 text-xs">
@@ -1318,6 +1345,59 @@
         async function admAct(kind, id, act) { try { await admApi(`/admin/${kind}/${id}/${act}`, 'POST'); admTab(kind === 'recharge' ? 'deposits' : 'withdrawals'); showToast('Updated'); } catch (e) { showToast(e.message); } }
         async function admBal(id) { const v = prompt('New balance (ETB):'); if (v === null) return; try { await admApi('/admin/users/' + id, 'PUT', { balance: Number(v) }); admTab('users'); showToast('Balance updated'); } catch (e) { showToast(e.message); } }
         async function admNewCode() { try { await admApi('/admin/giveaways', 'POST', { code: document.getElementById('acCode').value.trim(), amount: Number(document.getElementById('acAmt').value), uses: Number(document.getElementById('acUses').value) }); admTab('codes'); showToast('Code created'); } catch (e) { showToast(e.message); } }
+        function admEditProd(id) {
+            const p = (window._admProds || []).find(x => String(x.id) === String(id));
+            if (!p) return;
+            document.getElementById('apId').value = p.id;
+            document.getElementById('apName').value = p.name || '';
+            document.getElementById('apPrice').value = p.price || '';
+            document.getElementById('apReturn').value = p.daily_return_pct || '';
+            document.getElementById('apPeriod').value = p.payout_period || 'daily';
+            document.getElementById('apDays').value = p.duration_days || '';
+            document.getElementById('apImg').value = p.image_url || p.image || p.img || p.photo || p.thumbnail || '';
+            document.getElementById('apTitle').textContent = 'Edit Product';
+            document.getElementById('apSaveBtn').textContent = 'Save Changes';
+            document.getElementById('apCancelBtn').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function admResetProd() {
+            document.getElementById('apId').value = '';
+            document.getElementById('apName').value = '';
+            document.getElementById('apPrice').value = '';
+            document.getElementById('apReturn').value = '';
+            document.getElementById('apPeriod').value = 'daily';
+            document.getElementById('apDays').value = '';
+            document.getElementById('apImg').value = '';
+            document.getElementById('apTitle').textContent = 'Add New Product';
+            document.getElementById('apSaveBtn').textContent = 'Add Product';
+            document.getElementById('apCancelBtn').classList.add('hidden');
+        }
+        async function admSaveProd() {
+            const id = document.getElementById('apId').value.trim();
+            const body = {
+                name: document.getElementById('apName').value.trim(),
+                price: Number(document.getElementById('apPrice').value),
+                daily_return_pct: Number(document.getElementById('apReturn').value),
+                payout_period: document.getElementById('apPeriod').value.trim() || 'daily',
+                duration_days: Number(document.getElementById('apDays').value),
+                image_url: document.getElementById('apImg').value.trim()
+            };
+            if (!body.name || !body.price || !body.duration_days) return showToast('Fill name, price and payouts');
+            try {
+                if (id) await admApi('/admin/products/' + id, 'PUT', body);
+                else await admApi('/admin/products', 'POST', body);
+                await loadProds(); renderAll(); admTab('products');
+                showToast(id ? 'Product updated' : 'Product added');
+            } catch (e) { showToast(e.message); }
+        }
+        async function admDelProd(id) {
+            if (!confirm('Delete this product?')) return;
+            try {
+                await admApi('/admin/products/' + id, 'DELETE');
+                await loadProds(); renderAll(); admTab('products');
+                showToast('Product deleted');
+            } catch (e) { showToast(e.message); }
+        }
         async function admSaveSet() {
             try {
                 SET = await admApi('/admin/settings', 'PUT', {
