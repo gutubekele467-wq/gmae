@@ -1132,9 +1132,7 @@
         // --- Deposit 3-Step ---
         const depBanks = [
             { id: 'telebirr', label: 'TeleBirr' },
-            { id: 'cbebirr', label: 'CBE Birr' },
-            { id: 'cbe', label: 'CBE Bank' },
-            { id: 'awash', label: 'Awash Bank' }
+            { id: 'cbe', label: 'CBE Bank' }
         ];
         function renderDepBanks() {
             document.getElementById('depOrderNo').textContent = depOrder;
@@ -1167,9 +1165,7 @@
             document.getElementById('depStep2BankLabel').textContent = depBank.toUpperCase();
             const map = {
                 telebirr: [SET.telebirr_name, SET.telebirr_number],
-                cbebirr: [SET.cbebirr_name, SET.cbebirr_number],
-                cbe: [SET.cbe_name, SET.cbe_number],
-                awash: ['Contact Support', SET.support || '—']
+                cbe: [SET.cbe_name, SET.cbe_number]
             };
             const info = map[depBank] || ['—', '—'];
             document.getElementById('depHolder').textContent = info[0] || 'Not set';
@@ -1220,7 +1216,7 @@
         });
 
         // --- Bank Bottom Sheet ---
-        const sheetBanks = ['telebirr', 'cbebirr', 'cbe', 'awash', 'dashen', 'abyssinia'];
+        const sheetBanks = ['telebirr', 'cbe', 'dashen', 'abyssinia'];
         let sheetSelected = boundBank;
         function renderBankSheet() {
             document.getElementById('sheetNameInput').value = boundName;
