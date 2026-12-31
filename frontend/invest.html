@@ -826,6 +826,7 @@
         function fmt(n) { return Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
         function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
         function fmtDate(d) { return d ? new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '—'; }
+        function fmtTxDesc(t) { const raw = String((t && (t.description || t.type)) || ''); return raw.replace(/withdraw(al)?\s*request(ed)?/ig, 'Withdraw success'); }
         function showToast(msg) {
             const t = document.getElementById('toast');
             t.textContent = msg; t.classList.remove('opacity-0'); t.classList.add('opacity-100');
@@ -914,7 +915,7 @@
                 btn.classList.toggle('text-slate-400', !on);
             });
             if (pageId === 'page-admin') admTab('overview');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            const formCard = document.getElementById('apName'); if (formCard) formCard.scrollIntoView({ behavior: 'smooth', block: 'center' }); showToast('Editing ' + (p.name || 'product'));
             renderAll();
         }
         document.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', () => showPage(b.getAttribute('data-page'))));
@@ -1005,7 +1006,7 @@
                 return `<article class="relative bg-white rounded-2xl card-shadow overflow-hidden pl-1.5">
                     <span class="absolute left-0 top-0 bottom-0 w-1.5 ${pos ? 'bg-emerald-500' : 'bg-rose-500'}"></span>
                     <div class="p-4 flex justify-between items-center text-xs">
-                        <div><div class="font-bold text-slate-800">${esc(t.description || t.type)}</div><div class="text-slate-400">${fmtDate(t.created_at)}</div></div>
+                        <div><div class="font-bold text-slate-800">${esc(fmtTxDesc(t))}</div><div class="text-slate-400">${fmtDate(t.created_at)}</div></div>
                         <span class="text-base font-extrabold ${pos ? 'text-emerald-600' : 'text-rose-600'}">${pos ? '+' : '-'}${fmt(Math.abs(t.amount))}</span>
                     </div></article>`;
             }).join('') : '<div class="bg-white rounded-2xl card-shadow p-6 text-center text-xs text-slate-400">No transactions yet.</div>';
@@ -1105,7 +1106,7 @@
             else if (act === 'about') openSupport();
             else if (act === 'ledger') {
                 document.getElementById('infoModalTitle').textContent = 'Balance Detail';
-                document.getElementById('infoModalBody').innerHTML = TXS.length ? TXS.map(t => `<div class="flex justify-between py-2 border-b border-slate-100"><div><div class="font-semibold text-slate-800">${esc(t.description || t.type)}</div><div class="text-[10px] text-slate-400">${fmtDate(t.created_at)}</div></div><span class="font-bold ${Number(t.amount) >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${fmt(t.amount)}</span></div>`).join('') : '<p>No transactions yet.</p>';
+                document.getElementById('infoModalBody').innerHTML = TXS.length ? TXS.map(t => `<div class="flex justify-between py-2 border-b border-slate-100"><div><div class="font-semibold text-slate-800">${esc(fmtTxDesc(t))}</div><div class="text-[10px] text-slate-400">${fmtDate(t.created_at)}</div></div><span class="font-bold ${Number(t.amount) >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${fmt(t.amount)}</span></div>`).join('') : '<p>No transactions yet.</p>';
                 openModal('infoModal', 'infoBackdrop', 'infoPanel');
             } else if (act === 'messages') {
                 document.getElementById('infoModalTitle').textContent = 'Notifications';
@@ -1212,7 +1213,7 @@
                 const d = await r.json(); if (!r.ok) throw new Error(d.error || 'Failed');
                 document.getElementById('wdAmountInput').value = '';
                 await Promise.all([refreshMe(), loadTxs()]);
-                renderAll(); showToast('Withdrawal requested!'); showPage('page-withdraw-record');
+                renderAll(); showToast('Withdraw success!'); showPage('page-withdraw-record');
             } catch (e) { showToast(e.message); }
         });
 
@@ -1263,7 +1264,16 @@
         }
         async function admTab(t) {
             document.querySelectorAll('.adm-tab').forEach(b => b.classList.toggle('adm-tab-active', b.getAttribute('data-at') === t));
-            const el = document.getElementById('admBody'); el.innerHTML = '<div class="text-center text-xs text-slate-400 py-6">Loading...</div>';
+            const el = document.getElementById('admBody');
+            if (!el._prodDelegated) {
+                el._prodDelegated = true;
+                el.addEventListener('click', (ev) => {
+                    const eb = ev.target.closest('.adm-edit-prod');
+                    if (eb) { admEditProd(eb.getAttribute('data-edit-prod')); return; }
+                    const db = ev.target.closest('.adm-del-prod');
+                    if (db) { admDelProd(db.getAttribute('data-del-prod')); return; }
+                });
+            } el.innerHTML = '<div class="text-center text-xs text-slate-400 py-6">Loading...</div>';
             try {
                 if (t === 'overview') {
                     const s = await admApi('/admin/stats');
@@ -1319,8 +1329,8 @@
                             <div class="text-slate-500">${fmt(p.price)} ETB · ${p.daily_return_pct}% / ${esc(p.payout_period || 'daily')} · ${p.duration_days}x</div>
                         </div>
                         <div class="flex gap-1.5 flex-shrink-0">
-                            <button type="button" onclick="admEditProd('${p.id}')" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold cursor-pointer">Edit</button>
-                            <button type="button" onclick="admDelProd('${p.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600 font-bold cursor-pointer">Del</button>
+                            <button type="button" data-edit-prod="${esc(p.id)}" class="adm-edit-prod px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold cursor-pointer">Edit</button>
+                            <button type="button" data-del-prod="${esc(p.id)}" class="adm-del-prod px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600 font-bold cursor-pointer">Del</button>
                         </div>
                     </div>`).join('') || '<div class="text-center text-xs text-slate-400 py-4">No products yet.</div>');
                 } else if (t === 'codes') {
@@ -1386,7 +1396,7 @@
             };
             if (!body.name || !body.price || !body.duration_days) return showToast('Fill name, price and payouts');
             try {
-                if (id) await admApi('/admin/products/' + id, 'PUT', body);
+                if (id) await admApi('/admin/products/' + encodeURIComponent(id), 'PUT', body);
                 else await admApi('/admin/products', 'POST', body);
                 await loadProds(); renderAll(); admTab('products');
                 showToast(id ? 'Product updated' : 'Product added');
@@ -1395,7 +1405,7 @@
         async function admDelProd(id) {
             if (!confirm('Delete this product?')) return;
             try {
-                await admApi('/admin/products/' + id, 'DELETE');
+                await admApi('/admin/products/' + encodeURIComponent(id), 'DELETE');
                 await loadProds(); renderAll(); admTab('products');
                 showToast('Product deleted');
             } catch (e) { showToast(e.message); }
