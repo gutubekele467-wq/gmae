@@ -842,6 +842,10 @@
             const url = 'https://t.me/' + sup;
             if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank');
         }
+        function openChannel() {
+            const url = 'https://t.me/mercedes_proff';
+            if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank');
+        }
 
         // --- Init Telegram & Backend ---
         window.addEventListener('DOMContentLoaded', async () => {
@@ -1057,6 +1061,7 @@
             const qa = btn.getAttribute('data-qa');
             if (qa === 'recharge') showPage('page-deposit');
             else if (qa === 'withdraw') showPage('page-withdraw');
+            else if (qa === 'channel') openChannel();
             else openSupport();
         }));
 
